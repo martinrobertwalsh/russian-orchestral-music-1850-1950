@@ -35,26 +35,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             Orchestral Music in Russia 1850–1950
           </p>
         </div>
-        {showArrivalPopup && (
-          <div
-            className={`pointer-events-none absolute inset-x-0 top-[calc(100%+3.5rem)] z-[60] flex justify-center px-4 transition-all duration-[3000ms] ease-out ${
-              isArrivalFading ? 'opacity-0 scale-98' : 'opacity-100 scale-100'
-            }`}
-            role="status"
-            aria-live="polite"
-          >
-            <div
-              onClick={onDismissArrival}
-              className={`bg-[#FAF8F5]/95 border-2 border-amber-900/75 rounded-lg px-5 py-2.5 sm:px-8 sm:py-3.5 shadow-2xl text-center max-w-md cursor-pointer ${
-                isArrivalFading ? '' : 'pointer-events-auto'
-              }`}
-            >
-              <p className="font-serif text-sm sm:text-lg font-bold tracking-widest uppercase text-amber-900">
-                NEW ADDITIONS TO THE ARCHIVE
-              </p>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* Sticky Top Navigation Bar: HOME + MENU dropdown */}
