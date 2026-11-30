@@ -25,7 +25,7 @@ export default function App(){
  {activeTab==='home'&&featured&&<ZolotarevPost onBack={()=>setFeatured(false)}/>}
  {activeTab==='archive'&&<ArchiveTab/>}{activeTab==='to-follow'&&<ToFollowTab/>}
  
- </main><footer className="w-full bg-[#1F1C18] text-stone-400 py-5 px-4 text-center font-serif border-t border-stone-800"><p className="text-amber-200 text-sm tracking-wider uppercase font-semibold">Forgotten Composers: Russian Orchestral Music 1850–1950</p><p className="text-xs mt-2">Enquiries: <a href="mailto:martinrobertwalsh@gmail.com" className="hover:text-amber-300">martinrobertwalsh@gmail.com</a></p></footer>
+ </main>
  <ContactModal isOpen={contact} onClose={()=>setContact(false)}/><WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/></div>;
 }
 
