@@ -19,7 +19,53 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 items-stretch">
-        <div className="min-w-0 flex flex-col text-left bg-white border border-stone-300 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] h-full"><h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight border-b border-stone-200 pb-2.5 mb-4">Featured Post</h2><p className="font-serif text-base text-stone-700 leading-relaxed">Russian orchestral works will appear here as they are added.</p></div>
+        {/* 1. Featured Post — whole column clickable */}
+        <button
+          type="button"
+          onClick={onOpenFeatured}
+          className="group min-w-0 flex flex-col text-left bg-white border border-stone-300 hover:border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] transition-colors cursor-pointer h-full"
+          title="Open Featured Post: Vasily Zolotarev"
+        >
+          <div className="flex items-baseline justify-between border-b border-stone-200 pb-2.5 mb-4 w-full">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
+              Featured Post
+            </h2>
+            <span className="font-serif text-xs sm:text-sm font-semibold text-amber-900 group-hover:text-amber-950 no-underline transition-colors whitespace-nowrap shrink-0">
+              Read article
+            </span>
+          </div>
+
+          {/* Portrait + Summary */}
+          <div className="flex items-start gap-4 w-full">
+            <div className="w-24 sm:w-28 aspect-3/4 shrink-0 overflow-hidden rounded border border-stone-300 group-hover:border-amber-800 bg-stone-100 transition-colors">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/zolotarev.webp`}
+                alt="Vasily Zolotarev (1872–1964)"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <h3 className="font-serif text-2xl lg:text-[26px] xl:text-[28px] font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-tight">
+                Vasily Zolotarev
+              </h3>
+              <p className="font-serif text-base sm:text-lg text-stone-500 mt-1.5">
+                1872–1964
+              </p>
+              <p className="font-serif italic text-sm sm:text-base text-amber-900/90 mt-1.5 leading-snug">
+                Ouverture Fantasie, Op. 22
+              </p>
+            </div>
+          </div>
+
+          {/* Opening Paragraph */}
+          <div className="mt-4 pt-3.5 border-t border-stone-100 w-full font-serif text-base text-stone-700 leading-relaxed">
+            <p>
+              Explore Vasily Zolotarev’s Ouverture Fantasie, Op. 22 in a complete audio realisation. The archive brings together complete works, while the Samples section offers extracts from music intended for future completion.
+            </p>
+          </div>
+        </button>
 
         {/* 2. Archive — whole column clickable */}
         <button
