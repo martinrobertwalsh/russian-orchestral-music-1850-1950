@@ -31,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <h1 className="absolute inset-x-0 top-[18.4%] h-[38.8%] flex items-center justify-center text-[clamp(1rem,4.72vw,7rem)] font-bold leading-none text-[#171310] whitespace-nowrap">
             Forgotten Composers
           </h1>
-          <p className="absolute inset-x-0 top-[54.1%] h-[24.6%] flex items-center justify-center text-[clamp(0.65rem,2.64vw,3.5rem)] leading-none italic text-[#4C2919]">
+          <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="absolute inset-x-0 top-[54.1%] h-[24.6%] flex items-center justify-center text-[clamp(0.65rem,2.64vw,3.5rem)] leading-none italic text-[#4C2919]">
             Orchestral Music in Russia 1850–1950
           </p>
         </div>
