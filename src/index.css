@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Source Serif 4', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    font-variant-numeric: no-slashed-zero !important;
+    font-feature-settings: "zero" 0 !important;
+  }
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-body {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums no-slashed-zero !important;
+  font-feature-settings: "tnum" 1, "zero" 0 !important;
+}
+
+.font-times,
+blockquote,
+blockquote p,
+blockquote q,
+q {
+  font-family: 'Times New Roman', Times, Baskerville, Georgia, serif !important;
+}
+
+/* Subtle archival parchment noise and antique rules */
+.archival-hairline {
+  border-color: rgba(120, 53, 15, 0.15);
+}
+
+/* Custom scrollbar for catalogs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 53, 15, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 53, 15, 0.35);
+}
+
+/* Always-visible archival scrollbar for A–Z composer index popup */
+.alpha-index-scroll {
+  scrollbar-width: auto;
+  scrollbar-color: #8C6F47 #EDE8DF;
+  scrollbar-gutter: stable;
+}
+.alpha-index-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.alpha-index-scroll::-webkit-scrollbar-track {
+  background: #EDE8DF;
+  border-left: 1px solid #DCD4C6;
+}
+.alpha-index-scroll::-webkit-scrollbar-thumb {
+  background: #9B7F57;
+  border-radius: 9999px;
+  border: 2px solid #EDE8DF;
+}
+.alpha-index-scroll::-webkit-scrollbar-thumb:hover {
+  background: #765B37;
+}
+
+/* Smooth fade-in for all archival pop-ups */
+@keyframes popupOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupContentFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fixed.inset-0.backdrop-blur-xs {
+  animation: popupOverlayFadeIn 220ms ease-out both;
+}
+
+.fixed.inset-0.backdrop-blur-xs > div {
+  animation: popupContentFadeIn 700ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fixed.inset-0.backdrop-blur-xs,
+  .fixed.inset-0.backdrop-blur-xs > div {
+    animation: none;
+  }
+}
+
+
+/* Keep wheel/touch scrolling inside popups rather than chaining to the document. */
+.fixed.inset-0, dialog { overscroll-behavior: contain; }
+.fixed.inset-0 [class*="overflow-y-auto"], dialog { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+
+/* Lock only the document scrollbar; never fix the body in place. */
+html.archival-popup-open, body.archival-popup-open { overflow: hidden !important; overscroll-behavior: none; }
+.fixed.inset-0 > [role="dialog"], .fixed.inset-0 > div { max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
+.fixed.inset-0 .overflow-y-auto { min-height: 0; overscroll-behavior: contain; }
