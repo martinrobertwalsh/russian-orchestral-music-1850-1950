@@ -133,7 +133,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           <iframe
             ref={player.iframeRef}
             id={iframeId}
-            src={player.iframeSrc}
+            src={player.iframeSrc || undefined}
             onLoad={player.handleLoad}
             title={title}
             tabIndex={-1}
@@ -151,7 +151,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               title="Click to pause"
               aria-label={`Pause ${title}`}
             >
-              {renderTitleCard()}
+              
             </button>
           )}
 

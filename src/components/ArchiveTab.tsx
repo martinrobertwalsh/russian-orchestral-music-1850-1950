@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
-import {ZolotarevPost} from './ZolotarevPost';
+const ZolotarevPost=React.lazy(()=>import('./ZolotarevPost').then(module=>({default:module.ZolotarevPost})));
 export const ARCHIVE_ARTICLES:CarouselCard[]=[{id:'zolotarev',name:'Vasily Zolotarev',dates:'1872–1964',image:import.meta.env.BASE_URL+'assets/zolotarev.webp',quote:'',notableWork:'Ouverture Fantasie (1907)',category:'archive',tags:[]}];
 export function ArchiveTab(){const [open,setOpen]=useState(false);if(open)return <ZolotarevPost onBack={()=>{setOpen(false);window.scrollTo({top:0,behavior:'smooth'});}}/>;return <section className="w-full min-w-0"><CardsCarousel cards={ARCHIVE_ARTICLES} centerControls showAlphaIndex onSelectCard={()=>{setOpen(true);window.scrollTo({top:document.getElementById('site-hero')?.offsetHeight??0,behavior:'smooth'});}}/></section>;}

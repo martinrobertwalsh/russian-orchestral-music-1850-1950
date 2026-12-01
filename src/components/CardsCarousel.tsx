@@ -1,3 +1,4 @@
+import {carouselPortrait} from '../utils/carouselPortrait';
 import { createPortal } from 'react-dom';
 import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
@@ -286,7 +287,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                   >
                     {article.image ? (
                       <img
-                        src={article.image}
+                        src={carouselPortrait(article.image)}
+                        loading="lazy" decoding="async" width={176} height={235}
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
                         className={`w-full h-full object-cover object-top filter grayscale contrast-105 pointer-events-none ${
