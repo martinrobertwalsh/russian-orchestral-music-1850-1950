@@ -92,7 +92,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             <div
               role="menu"
               aria-label="Site sections"
-              className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-max min-w-[285px] sm:min-w-[325px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-3.5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-2.5"
+              className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-[342px] sm:w-[390px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-4 sm:p-5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-3"
             >
               <button
                 type="button"
@@ -101,7 +101,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                   setIsMenuOpen(false);
                   onOpenWelcome();
                 }}
-                className="w-full min-h-[42px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]"
+                className="w-full min-h-[48px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]"
               >
                 WELCOME
               </button>
@@ -110,7 +110,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 type="button"
                 role="menuitem"
                 onClick={() => handleMenuTabSelect('archive')}
-                className={`group relative w-full min-h-[42px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
+                className={`group relative w-full min-h-[48px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
                   activeTab === 'archive'
                     ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
                     : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
@@ -143,7 +143,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 type="button"
                 role="menuitem"
                 onClick={() => handleMenuTabSelect('to-follow')}
-                className={`group relative w-full min-h-[42px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
+                className={`group relative w-full min-h-[48px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
                   activeTab === 'to-follow'
                     ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
                     : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
@@ -176,7 +176,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 type="button"
                 role="menuitem"
                 onClick={() => handleMenuTabSelect('contact')}
-                className={`w-full min-h-[42px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left ${
+                className={`w-full min-h-[48px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left ${
                   activeTab === 'contact'
                     ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
                     : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
