@@ -60,7 +60,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   titleCard,
 }) => {
   const isSample = aspectClassName.includes('square');
-  useEffect(()=>{const article=player.iframeRef.current?.closest('article');if(!isSample)article?.classList.add('full-recording-layout');return()=>{if(!isSample)article?.classList.remove('full-recording-layout');};},[isSample,player.iframeRef]);
+  useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   };
 
   return (
-    <div id={`${iframeId}-container`} className={`${className} ${isSample ? '' : 'full-recording-player'} scroll-mt-20`}>
+    <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* 16:9 Video Viewport */}
         <div className={`relative w-full ${isSample ? aspectClassName : 'h-[200px]'} overflow-hidden rounded bg-stone-950 select-none`}>
@@ -165,7 +165,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               aria-label={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
             >
               <FullRecordingCover title={title} details={titleCard} sample={aspectClassName.includes('square')}/>
-              <div className={isSample ? 'absolute inset-0 transition-colors flex items-end justify-start p-[3%]' : 'hidden'}>
+              <div className={'hidden'}>
                 <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                   {player.isBuffering ? (
                     <Loader2 className="w-6 h-6 animate-spin text-[#FAF8F5]" />
