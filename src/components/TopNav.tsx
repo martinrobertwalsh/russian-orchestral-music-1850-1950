@@ -1,3 +1,4 @@
+import {CountryMenuLinks} from './CountryMenuLinks';
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
@@ -91,100 +92,11 @@ export const TopNav: React.FC<TopNavProps> = ({
           {isMenuOpen && (
             <div
               role="menu"
-              aria-label="Site sections"
-              className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-[342px] sm:w-[390px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-4 sm:p-5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-3"
+              aria-label="Country websites"
+              className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-[342px] sm:w-[390px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-4 sm:p-5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-2 max-h-[70dvh] overflow-y-auto"
             >
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  onOpenWelcome();
-                }}
-                className="w-full min-h-[48px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]"
-              >
-                WELCOME
-              </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => handleMenuTabSelect('archive')}
-                className={`group relative w-full min-h-[48px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
-                  activeTab === 'archive'
-                    ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                    : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                }`}
-              >
-                <span>
-                  FULL WORKS{' '}
-                  <span
-                    className={`normal-case font-normal tracking-normal transition-colors ${
-                      activeTab === 'archive'
-                        ? 'text-stone-300 group-hover:text-amber-300'
-                        : 'text-stone-500 group-hover:text-amber-800'
-                    }`}
-                  >
-                    – all complete works
-                  </span>
-                </span>
-                <span
-                  className={`absolute bottom-1.5 right-2.5 text-xs sm:text-sm font-mono font-bold leading-none pointer-events-none transition-colors ${
-                    activeTab === 'archive'
-                      ? 'text-amber-400 group-hover:text-amber-300'
-                      : 'text-amber-900 group-hover:text-amber-800'
-                  }`}
-                >
-                  {archiveTotal}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => handleMenuTabSelect('to-follow')}
-                className={`group relative w-full min-h-[48px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
-                  activeTab === 'to-follow'
-                    ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                    : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                }`}
-              >
-                <span>
-                  SAMPLES{' '}
-                  <span
-                    className={`normal-case font-normal tracking-normal transition-colors ${
-                      activeTab === 'to-follow'
-                        ? 'text-stone-300 group-hover:text-amber-300'
-                        : 'text-stone-500 group-hover:text-amber-800'
-                    }`}
-                  >
-                    – for future completion
-                  </span>
-                </span>
-                <span
-                  className={`absolute bottom-1.5 right-2.5 text-xs sm:text-sm font-mono font-bold leading-none pointer-events-none transition-colors ${
-                    activeTab === 'to-follow'
-                      ? 'text-amber-400 group-hover:text-amber-300'
-                      : 'text-amber-900 group-hover:text-amber-800'
-                  }`}
-                >
-                  {toFollowTotal}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => handleMenuTabSelect('contact')}
-                className={`w-full min-h-[48px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left ${
-                  activeTab === 'contact'
-                    ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                    : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                }`}
-              >
-                CONTACT
-              </button>
-            </div>
+<CountryMenuLinks onSelect={()=>setIsMenuOpen(false)}/>
+</div>
           )}
         </div>
       </div>
