@@ -142,3 +142,7 @@ html.archival-popup-open, body.archival-popup-open { overflow: hidden !important
 .sample-recording-layout header,.sample-recording-layout h1,.sample-recording-layout h2,.sample-recording-layout h3{text-align:left!important}
 .sample-recording-layout .flex.flex-wrap.items-center.justify-center{justify-content:flex-start!important}
 .sample-recording-layout>div.text-center{text-align:left!important}
+
+/* Keep the page fixed horizontally while carousels scroll within their own tracks. */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+#root{width:100%;min-width:0;overflow-x:clip}
