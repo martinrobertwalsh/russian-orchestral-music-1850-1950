@@ -40,7 +40,7 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
   });
  },[plainWork]);
  return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
-  <div className={sample?'absolute top-[10%] left-[8%] w-[84%] h-[62%] flex flex-col justify-center items-center':''}>
+  <div className="w-full flex flex-col items-center justify-center">
    <div style={{fontSize:plainWork.length>65?'5.8cqw':'8cqw',lineHeight:1.15}}>{plainWork}</div>
    {cover.workDate&&<div style={{fontSize:'4cqw',lineHeight:1.1,marginTop:'1cqw'}}>{cover.workDate}</div>}
    <div style={{fontSize:'5.4cqw',lineHeight:1.12,marginTop:'2cqw'}}>{cover.composerName}</div>
