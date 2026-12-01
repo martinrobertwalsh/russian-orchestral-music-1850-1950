@@ -117,7 +117,7 @@ export const TopNav: React.FC<TopNavProps> = ({
                 }`}
               >
                 <span>
-                  ARCHIVE{' '}
+                  FULL WORKS{' '}
                   <span
                     className={`normal-case font-normal tracking-normal transition-colors ${
                       activeTab === 'archive'

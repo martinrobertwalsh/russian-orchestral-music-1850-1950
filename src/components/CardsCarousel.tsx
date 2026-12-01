@@ -1,12 +1,15 @@
-import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
+import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, BookOpen, X } from 'lucide-react';
+
+const savedCarouselPositions = new Map<string, number>();
 
 export interface CarouselCard {
   id: string;
   name: string;
   dates: string;
   image: string;
-  quote: string;
+  quote?: string;
   notableWork: string;
   category: 'archive' | 'to-follow';
   tags: string[];
@@ -19,11 +22,6 @@ interface CardsCarouselProps {
   showAlphaIndex?: boolean;
   alphaIndexTitle?: string;
 }
-
-const getSurname = (fullName: string): string => {
-  const parts = fullName.trim().split(/\s+/);
-  return parts[parts.length - 1] || fullName;
-};
 
 const splitNameBySurname = (fullName: string): { surname: string; forenames: string } => {
   const parts = fullName.trim().split(/\s+/);
@@ -42,16 +40,24 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Archive Composers (A–Z)',
 }) => {
+  const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
+  useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const positionKey = cards.map(card=>card.id).join('|');
+  useLayoutEffect(()=>{const el=carouselRef.current;if(!el)return;el.scrollTo({left:savedCarouselPositions.get(positionKey)??0,behavior:'instant'});const save=()=>savedCarouselPositions.set(positionKey,el.scrollLeft);el.addEventListener('scroll',save,{passive:true});return()=>{save();el.removeEventListener('scroll',save);};},[positionKey]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMouseDown, setIsMouseDown] = useState(false);
   const [isAlphaModalOpen, setIsAlphaModalOpen] = useState(false);
 
   const sortedCardsBySurname = useMemo(
     () =>
-      [...cards].sort((a, b) =>
-        getSurname(a.name).localeCompare(getSurname(b.name), 'en-GB', { sensitivity: 'base' })
-      ),
+      [...cards].sort((a, b) => {
+        const aParts = splitNameBySurname(a.name);
+        const bParts = splitNameBySurname(b.name);
+        const surnameCmp = aParts.surname.localeCompare(bParts.surname, 'en-GB', { sensitivity: 'base' });
+        if (surnameCmp !== 0) return surnameCmp;
+        return aParts.forenames.localeCompare(bParts.forenames, 'en-GB', { sensitivity: 'base' });
+      }),
     [cards]
   );
 
@@ -187,7 +193,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Controls: Navigation Arrows & Position Counter */}
-      <div className={`flex items-center ${centerControls ? 'justify-center' : 'justify-start'} border-b border-stone-200/80 pb-4`}>
+      {((controls: React.ReactNode)=>controlsHost?createPortal(controls,controlsHost):controls)(
+      <div className={`flex items-center ${centerControls ? 'justify-center' : 'justify-start'}`}>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <button
@@ -216,7 +223,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
             <button
               type="button"
               onClick={() => setIsAlphaModalOpen(true)}
-              className="ml-5 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
+              className="ml-2 h-[34px] px-3 inline-flex items-center justify-center rounded border border-stone-300 bg-white hover:bg-amber-50/70 hover:border-amber-900 text-stone-800 hover:text-amber-950 font-serif text-sm font-bold leading-none tracking-wider shadow-2xs transition-all cursor-pointer active:scale-95"
               title="List composers alphabetically by surname"
               aria-label="Open A to Z composer index"
             >
@@ -225,6 +232,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           )}
         </div>
       </div>
+
+      )}
 
       {/* Scrolling Carousel Container */}
       <div className="relative">
@@ -256,19 +265,23 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         }
                       }
                 }
-                className={`w-[310px] sm:w-[350px] md:w-[370px] first:ml-auto last:mr-auto shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-[0_6px_20px_-4px_rgba(28,25,23,0.12),0_2px_6px_-1px_rgba(28,25,23,0.06)] hover:shadow-[0_12px_28px_-6px_rgba(28,25,23,0.18),0_4px_10px_-2px_rgba(28,25,23,0.09)] transition-all duration-200 flex flex-col select-none ${
+                className={`${
+                  isToFollow
+                    ? 'w-[268px] sm:w-[314px] first:ml-auto last:mr-auto'
+                    : 'w-[268px] sm:w-[314px]'
+                } shrink-0 snap-start bg-white rounded-lg border border-stone-200/90 overflow-hidden shadow-2xs transition-all duration-200 flex flex-col select-none ${
                   onSelectCard
-                    ? 'hover:border-stone-300 group cursor-pointer'
+                    ? 'hover:shadow-md group cursor-pointer'
                     : 'cursor-default'
                 }`}
               >
-                {/* Portrait Container */}
-                <div className="p-5 pb-6 bg-[#FAF9F7] border-b border-stone-200/80 flex items-center justify-start">
+                {/* Portrait Container - cleanly proportioned photo, left-justified */}
+                <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
-                    className={`w-36 sm:w-40 ${
+                    className={`w-40 sm:w-44 ${
                       onSelectCard ? 'group-hover:border-amber-800 group/portrait' : ''
-                    } aspect-3/4 overflow-hidden rounded-xs border border-stone-300/80 bg-white shadow-[0_14px_24px_-4px_rgba(28,25,23,0.42),0_6px_10px_-2px_rgba(28,25,23,0.22)] shrink-0 transition-all duration-200`}
+                    } aspect-3/4 overflow-hidden rounded border border-stone-300 bg-white shadow-[0_12px_22px_-2px_rgba(28,25,23,0.62),0_6px_12px_-1px_rgba(28,25,23,0.42)] shrink-0 transition-all duration-200`}
                     title={onSelectCard ? `Open article on ${article.name}` : undefined}
                   >
                     {article.image ? (
@@ -277,7 +290,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
                         className={`w-full h-full object-cover object-top filter grayscale contrast-105 pointer-events-none ${
-                          onSelectCard ? 'group-hover/portrait:scale-103 transition-transform duration-500' : ''
+                          onSelectCard ? 'group-hover/portrait:scale-105 transition-transform duration-500' : ''
                         }`}
                         draggable={false}
                       />
@@ -290,66 +303,38 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                             .map((part) => part.replace(/^[^A-Za-zÀ-ÖØ-öø-ÿ]+/, '')[0] || '')
                             .join('')}
                         </span>
-                        <span className="mt-1.5 font-serif text-xs text-stone-500 tabular-nums">
+                        <span className="mt-1.5 font-mono text-[10px] text-stone-500 tabular-nums">
                           {article.dates}
                         </span>
                       </div>
                     )}
                   </div>
-
                 </div>
 
                 {/* Content body */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white">
+                <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Name title with dates below */}
-                    <h3 className="font-serif text-xl sm:text-[22px] font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
                       {article.name}
                     </h3>
-                    <p className="font-serif text-sm sm:text-base text-stone-500 tabular-nums mt-1">
+                    <p className="font-serif text-sm sm:text-base font-medium text-stone-600 tabular-nums mt-0.5">
                       ({article.dates})
                     </p>
 
-                    {/* Notable Work section */}
-                    {article.notableWork && (
-                      <div className="mt-4 pt-3.5 border-t border-stone-200/70">
-                        <div className="font-serif text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-stone-400 font-semibold">
-                          NOTABLE WORK
-                        </div>
-                        <p className="font-serif text-sm text-stone-800 leading-snug mt-1">
-                          {article.notableWork}
-                        </p>
+                    {/* Notable Work highlight */}
+                    <div className="mt-4 pt-3 border-t border-stone-100 text-xs">
+                      <span className="text-[11px] font-serif uppercase tracking-wider text-stone-400 block mb-0.5">
+                        Notable Work
+                      </span>
+                      <div className="font-serif font-semibold text-stone-800 text-sm leading-snug line-clamp-2">
+                        {article.notableWork}
                       </div>
-                    )}
+                    </div>
                   </div>
 
                   {/* Actions / Status footer */}
-                  <div className="mt-5 pt-3.5 border-t border-stone-200/70 flex items-center justify-between">
-                    {onSelectCard ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectCard(article.id);
-                          window.scrollTo({ top: 380, behavior: 'smooth' });
-                        }}
-                        className="text-xs sm:text-sm font-sans font-semibold text-stone-900 group-hover:text-amber-900 flex items-center gap-2 transition-colors cursor-pointer"
-                      >
-                        <BookOpen className="w-4 h-4 text-amber-900 shrink-0" />
-                        <span>{isToFollow ? 'Read article' : 'Full Archival Page'}</span>
-                      </button>
-                    ) : (
-                      <span className="text-xs sm:text-sm font-serif italic text-stone-400 flex items-center gap-2 select-none">
-                        <BookOpen className="w-4 h-4 text-stone-300 shrink-0" />
-                        <span>{isToFollow ? 'Read article' : 'Full Archival Page'}</span>
-                      </span>
-                    )}
-                    {isToFollow && (
-                      <span className="font-serif text-xs text-stone-500">
-                        Samples only
-                      </span>
-                    )}
-                  </div>
+
                 </div>
               </article>
             );
@@ -412,7 +397,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
               </button>
             </div>
 
-            <ul className="divide-y divide-stone-200 bg-[#FAF8F5] border border-stone-200 rounded overflow-hidden max-h-[65vh] overflow-y-auto">
+            <ul className="divide-y divide-stone-200 bg-[#FAF8F5] border border-stone-200 rounded max-h-[245px] overflow-y-scroll alpha-index-scroll">
               {sortedCardsBySurname.map((card) => {
                 const { surname, forenames } = splitNameBySurname(card.name);
                 return (
@@ -454,3 +439,6 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
     </div>
   );
 };
+
+
+
