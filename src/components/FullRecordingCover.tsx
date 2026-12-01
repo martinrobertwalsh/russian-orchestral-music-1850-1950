@@ -22,8 +22,8 @@ export function FullRecordingCover({title,details,sample=false}:{title:string;de
   .replace(/\s*[,;–—-]\s*(?=$)/g,'').replace(/\s*[,;]\s*(?=[–—-])/g,'')
   .replace(/\s*[–—-]\s*$/,'').replace(/\s{2,}/g,' ').trim();
  if(!sample)return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
-  <div style={{fontSize:'6.2cqw',lineHeight:1.12}}>{cover.composerName}</div>
-  <div style={{fontSize:plainWork.length>65?'4.5cqw':'6.2cqw',lineHeight:1.15,marginTop:'3cqw'}}>{plainWork}</div>
+  <div style={{fontSize:plainWork.length>65?'4.5cqw':'6.2cqw',lineHeight:1.15}}>{plainWork}</div>
+  <div style={{fontSize:'4.3cqw',lineHeight:1.12,marginTop:'3cqw'}}>{cover.composerName}</div>
  </div>;
  const workSize=work.length>85?'3.8cqw':work.length>55?'4.5cqw':'5.8cqw';
  return <div ref={root} className="relative w-full h-full bg-[#241a14] text-[#d6b773]" style={{containerType:'inline-size'}}>
