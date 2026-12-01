@@ -148,3 +148,5 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 #root{width:100%;min-width:0;overflow-x:clip}
 
 .player-work-heading{display:none!important}
+
+.audio-work-reference{font-weight:700!important;font-style:normal!important}

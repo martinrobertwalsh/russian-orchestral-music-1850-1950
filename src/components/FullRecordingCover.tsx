@@ -21,6 +21,20 @@ export function FullRecordingCover({title,details,sample=false}:{title:string;de
   .replace(/\b(?:18|19|20)\d{2}(?:\s*[–—-]\s*\d{2,4})?\b/g,'')
   .replace(/\s*[,;–—-]\s*(?=$)/g,'').replace(/\s*[,;]\s*(?=[–—-])/g,'')
   .replace(/\s*[–—-]\s*$/,'').replace(/\s{2,}/g,' ').trim();
+ useEffect(()=>{
+  const article=root.current?.closest('article');if(!article||!plainWork)return;
+  const titles=[plainWork,plainWork.replace(/\s+(?:in [A-G](?:[ -](?:flat|sharp))?(?: major| minor)?|for .*)$/i,'').trim()].filter(t=>t.length>5);
+  const escape=(value:string)=>Array.from(value,char=>'.*+?^${}()|[]\\'.includes(char)?'\\'+char:char).join('');
+  const matcher=new RegExp(titles.sort((a,b)=>b.length-a.length).map(escape).join('|'),'gi');
+  article.querySelectorAll('p').forEach(paragraph=>{
+   const walker=document.createTreeWalker(paragraph,NodeFilter.SHOW_TEXT);const nodes:Text[]=[];let node:Node|null;
+   while((node=walker.nextNode()))if(!(node.parentElement?.closest('strong,button,script,style')))nodes.push(node as Text);
+   nodes.forEach(text=>{const value=text.data;matcher.lastIndex=0;const matches=[...value.matchAll(matcher)];if(!matches.length)return;
+    const fragment=document.createDocumentFragment();let offset=0;for(const match of matches){fragment.append(value.slice(offset,match.index));const strong=document.createElement('strong');strong.className='audio-work-reference';strong.textContent=match[0];fragment.append(strong);offset=match.index!+match[0].length;}fragment.append(value.slice(offset));text.replaceWith(fragment);
+   });
+   paragraph.querySelectorAll('a').forEach(link=>{if(link.querySelector('.audio-work-reference')){const span=document.createElement('span');span.append(...Array.from(link.childNodes));link.replaceWith(span);}});
+  });
+ },[plainWork]);
  return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
   <div className={sample?'absolute top-[10%] left-[8%] w-[84%] h-[62%] flex flex-col justify-center items-center':''}>
    <div style={{fontSize:plainWork.length>65?'5.8cqw':'8cqw',lineHeight:1.15}}>{plainWork}</div>
