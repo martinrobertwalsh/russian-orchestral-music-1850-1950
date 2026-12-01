@@ -54,7 +54,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                 1872–1964
               </p>
               <p className="font-serif italic text-sm sm:text-base text-amber-900/90 mt-1.5 leading-snug">
-                Ouverture Fantasie, Op. 22
+                Ouverture Fantasie
               </p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
           {/* Opening Paragraph */}
           <div className="mt-4 pt-3.5 border-t border-stone-100 w-full font-serif text-base text-stone-700 leading-relaxed">
             <p>
-              Explore Vasily Zolotarev’s Ouverture Fantasie, Op. 22 in a complete audio realisation. The archive brings together complete works, while the Samples section offers extracts from music intended for future completion.
+              Explore Vasily Zolotarev’s Ouverture Fantasie in a complete audio realisation. The archive brings together complete works, while the Samples section offers extracts from music intended for future completion.
             </p>
           </div>
         </button>
