@@ -155,3 +155,6 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 article .mx-auto:has(.full-recording-player):not(:has(h1)),article .mx-auto:has(.sample-recording-player):not(:has(h1)){margin-left:0!important;margin-right:auto!important}
 .full-recording-player,.sample-recording-player{align-self:flex-start!important;text-align:left}
 .full-recording-layout .flex.justify-center:has(>button),.sample-recording-layout .flex.justify-center:has(>button){justify-content:flex-start!important}
+
+/* Lighter composer article headings. */
+article h1{font-weight:400!important;letter-spacing:0.01em}
