@@ -60,6 +60,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   titleCard,
 }) => {
   const isSample = aspectClassName.includes('square');
+  useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
   useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
 

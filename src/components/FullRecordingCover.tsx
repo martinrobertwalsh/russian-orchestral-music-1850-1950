@@ -22,10 +22,10 @@ export function FullRecordingCover({title,details,sample=false}:{title:string;de
   .replace(/\s*[,;–—-]\s*(?=$)/g,'').replace(/\s*[,;]\s*(?=[–—-])/g,'')
   .replace(/\s*[–—-]\s*$/,'').replace(/\s{2,}/g,' ').trim();
  return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
-  <div className={sample?'absolute top-[25%] left-[8%] w-[84%] h-[38%] flex flex-col justify-center items-center':''}>
-   <div style={{fontSize:plainWork.length>65?'4.5cqw':'6.2cqw',lineHeight:1.15}}>{plainWork}</div>
-   <div style={{fontSize:'4.3cqw',lineHeight:1.12,marginTop:'3cqw'}}>{cover.composerName}</div>
+  <div className={sample?'absolute top-[10%] left-[8%] w-[84%] h-[62%] flex flex-col justify-center items-center':''}>
+   <div style={{fontSize:plainWork.length>65?'5.8cqw':'8cqw',lineHeight:1.15}}>{plainWork}</div>
+   <div style={{fontSize:'5.4cqw',lineHeight:1.12,marginTop:'2cqw'}}>{cover.composerName}</div>
   </div>
-  {sample&&<div className="absolute bottom-[9%] left-[8%] w-[84%]" style={{fontSize:'3.7cqw',fontWeight:700,letterSpacing:'0.06em'}}>SAMPLE ONLY</div>}
+  {sample&&<div className="absolute bottom-[9%] left-[8%] w-[84%]" style={{fontSize:'4.4cqw',fontWeight:700,letterSpacing:'0.06em'}}>SAMPLE ONLY</div>}
  </div>;
 }

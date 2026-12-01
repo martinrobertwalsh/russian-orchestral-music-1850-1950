@@ -146,3 +146,5 @@ html.archival-popup-open, body.archival-popup-open { overflow: hidden !important
 /* Keep the page fixed horizontally while carousels scroll within their own tracks. */
 html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 #root{width:100%;min-width:0;overflow-x:clip}
+
+.player-work-heading{display:none!important}
