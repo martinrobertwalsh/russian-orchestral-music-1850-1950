@@ -326,7 +326,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
 
                     {/* Notable Work highlight */}
                     <div className="mt-4 pt-3 border-t border-stone-100 text-xs">
-                      <div className="font-serif font-semibold text-stone-800 text-lg sm:text-xl leading-snug line-clamp-3">
+                      <div className="font-serif font-semibold text-stone-800 text-base sm:text-lg leading-snug line-clamp-3">
                         {article.notableWork}
                       </div>
                     </div>
