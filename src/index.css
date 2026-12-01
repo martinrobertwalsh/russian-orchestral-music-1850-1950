@@ -131,14 +131,14 @@ html.archival-popup-open, body.archival-popup-open { overflow: hidden !important
 
 /* Compact full recordings; square Shorts retain their own layout. */
 .full-recording-player{margin-left:0!important;margin-right:auto!important}
-.full-recording-player>div{border:1px solid #e7e5e4!important;border-radius:4px!important;padding:4px!important;box-shadow:none!important}
+.full-recording-player>div{border:1px solid #b08a36!important;border-radius:4px!important;padding:4px!important;box-shadow:none!important}
 .full-recording-layout header,.full-recording-layout h1,.full-recording-layout h2,.full-recording-layout h3{text-align:left!important}
 .full-recording-layout .flex.flex-wrap.items-center.justify-center{justify-content:flex-start!important}
 .full-recording-layout .text-center:has(>button){text-align:left!important}
 
 /* White square samples aligned with the full-recording layout. */
 .sample-recording-player{margin-left:0!important;margin-right:auto!important}
-.sample-recording-player>div{border:1px solid #e7e5e4!important;border-radius:4px!important;padding:4px!important;box-shadow:none!important}
+.sample-recording-player>div{border:1px solid #b08a36!important;border-radius:4px!important;padding:4px!important;box-shadow:none!important}
 .sample-recording-layout header,.sample-recording-layout h1,.sample-recording-layout h2,.sample-recording-layout h3{text-align:left!important}
 .sample-recording-layout .flex.flex-wrap.items-center.justify-center{justify-content:flex-start!important}
 .sample-recording-layout>div.text-center{text-align:left!important}
