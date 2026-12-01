@@ -128,7 +128,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
     <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* 16:9 Video Viewport */}
-        <div className={`relative w-full ${isSample ? aspectClassName : 'h-[200px]'} overflow-hidden rounded bg-stone-950 select-none`}>
+        <div className={`relative w-full h-[200px] overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
             ref={player.iframeRef}
             id={iframeId}
