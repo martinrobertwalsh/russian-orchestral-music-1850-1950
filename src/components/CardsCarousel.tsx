@@ -39,7 +39,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   onSelectCard,
   centerControls = false,
   showAlphaIndex = false,
-  alphaIndexTitle = 'Archive Composers (A–Z)',
+  alphaIndexTitle = 'Full Works Composers (A–Z)',
 }) => {
   const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
   useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);

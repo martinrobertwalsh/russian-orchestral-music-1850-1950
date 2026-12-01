@@ -67,16 +67,16 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
           </div>
         </button>
 
-        {/* 2. Archive — whole column clickable */}
+        {/* 2. Full Works — whole column clickable */}
         <button
           type="button"
           onClick={onOpenArchive}
           className="group min-w-0 flex flex-col text-left bg-white border border-stone-300 hover:border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] transition-colors cursor-pointer h-full"
-          title="Open Archive section"
+          title="Open Full Works section"
         >
           <div className="flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2.5 mb-4 w-full">
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
-              Archive{' '}
+              Full Works{' '}
               <span className="font-normal text-stone-500 text-base sm:text-lg">
                 &ndash; all complete works
               </span>
