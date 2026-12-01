@@ -158,3 +158,8 @@ article .mx-auto:has(.full-recording-player):not(:has(h1)),article .mx-auto:has(
 
 /* Lighter composer article headings. */
 article h1{font-weight:400!important;letter-spacing:0.01em}
+
+/* Smaller composer page names and dates. */
+article h1{font-size:1.40625rem!important;line-height:1.2!important}
+@media(min-width:640px){article h1{font-size:1.6875rem!important}}
+@media(min-width:768px){article h1{font-size:2.25rem!important}}
