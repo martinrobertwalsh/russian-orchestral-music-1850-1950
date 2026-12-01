@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={};
-interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;}
-export function FullRecordingCover({title,details,sample=false}:{title:string;details?:CoverDetails;sample?:boolean}){
+interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
+export function FullRecordingCover({title,details,sample=false,caption}:{title:string;details?:CoverDetails;sample?:boolean;caption?:React.ReactNode}){
  const root=useRef<HTMLDivElement>(null);
  const [discovered,setDiscovered]=useState<CoverDetails>({});
  useEffect(()=>{
@@ -11,8 +11,12 @@ export function FullRecordingCover({title,details,sample=false}:{title:string;de
   const name=heading.replace(/\s*\(?[12]\d{3}\s*[–—-]\s*[12]\d{3}\)?/,'').trim();
   const parts=title.split(/\s+[—–-]\s+/);
   const portrait=article?.querySelector<HTMLImageElement>('figure img');
-  setDiscovered({composerName:name||parts[0],dates:dateMatch?.[1]||'',portraitSrc:portrait?.src||(samplePortraits[name]?import.meta.env.BASE_URL+samplePortraits[name]:undefined),workTitle:sample?(article?.querySelector('h2')?.textContent?.trim()||parts.slice(1).join(' — ')):(parts.length>1?parts.slice(1).join(' — '):title)});
- },[title,sample]);
+  const textOf=(node:React.ReactNode):string=>typeof node==='string'||typeof node==='number'?String(node):Array.isArray(node)?node.map(textOf).join(''):React.isValidElement<{children?:React.ReactNode}>(node)?textOf(node.props.children):'';
+  const headingText=Array.from(article?.querySelectorAll('h2')??[]).filter(h=>root.current&&Boolean(h.compareDocumentPosition(root.current)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)?.textContent??'';
+  const dateSource=[headingText,textOf(caption),title].join(' ');
+  const workDate=dateSource.match(/\(([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*)\)/i)?.[1]||textOf(caption).match(/\b(?:18|19|20)\d{2}\b/)?.[0]||'';
+  setDiscovered({workDate,composerName:name||parts[0],dates:dateMatch?.[1]||'',portraitSrc:portrait?.src||(samplePortraits[name]?import.meta.env.BASE_URL+samplePortraits[name]:undefined),workTitle:sample?(article?.querySelector('h2')?.textContent?.trim()||parts.slice(1).join(' — ')):(parts.length>1?parts.slice(1).join(' — '):title)});
+ },[title,sample,caption]);
  const cover={...discovered,...details};
  const work=[cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — ');
  const plainWork=work
@@ -38,6 +42,7 @@ export function FullRecordingCover({title,details,sample=false}:{title:string;de
  return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
   <div className={sample?'absolute top-[10%] left-[8%] w-[84%] h-[62%] flex flex-col justify-center items-center':''}>
    <div style={{fontSize:plainWork.length>65?'5.8cqw':'8cqw',lineHeight:1.15}}>{plainWork}</div>
+   {cover.workDate&&<div style={{fontSize:'4cqw',lineHeight:1.1,marginTop:'1cqw'}}>{cover.workDate}</div>}
    <div style={{fontSize:'5.4cqw',lineHeight:1.12,marginTop:'2cqw'}}>{cover.composerName}</div>
   </div>
   {sample&&<div className="absolute bottom-[9%] left-[8%] w-[84%]" style={{fontSize:'4.4cqw',fontWeight:700,letterSpacing:'0.06em'}}>SAMPLE ONLY</div>}
