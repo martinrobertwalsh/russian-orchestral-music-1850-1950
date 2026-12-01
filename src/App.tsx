@@ -1,3 +1,4 @@
+import {PageLoadBoundary} from './components/PageLoadBoundary';
 import {CollectionBrowser} from './components/CollectionBrowser';
 import {ContactModal} from './components/ContactModal';
 import React,{useEffect,useState} from 'react';
@@ -22,10 +23,10 @@ export default function App(){
  useEffect(()=>{trackPage(activeTab==='home'?'/':'/'+activeTab,activeTab+' — Russian Forgotten Composers');},[activeTab]);
  return <div className="w-full min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col selection:bg-amber-200 selection:text-stone-900">
  <HeroSection activeTab={activeTab} onTabChange={change} onOpenWelcome={()=>setWelcome(true)} showArrivalPopup={false} isArrivalFading={arrivalFading} onDismissArrival={()=>setShowArrival(false)}/>
- <main className="flex-1"><React.Suspense fallback={<div role="status" className="px-6 py-10 font-serif text-stone-600">Loading…</div>}>
+ <main className="flex-1"><PageLoadBoundary key={activeTab}><React.Suspense fallback={<div role="status" className="px-6 py-10 font-serif text-stone-600">Loading…</div>}>
 {(activeTab==='home'||activeTab==='archive'||activeTab==='to-follow')&&<CollectionBrowser collection={collection} resetKey={collectionReset} onChange={change}/>}
  
- </React.Suspense></main>
+ </React.Suspense></PageLoadBoundary></main>
  <ContactModal isOpen={contact} onClose={()=>setContact(false)}/><WelcomeModal isOpen={welcome} onClose={()=>setWelcome(false)}/></div>;
 }
 
