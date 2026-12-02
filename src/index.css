@@ -192,3 +192,8 @@ button[aria-label='Back to previous page']{height:2rem!important;margin-bottom:0
 [data-country-menu] a{transition:transform 180ms ease,background-color 180ms ease,color 180ms ease;transform-origin:center}
 [data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:scale(1.035)}
 @media(prefers-reduced-motion:reduce){[data-country-menu] a{transition:none}}
+
+/* Larger popup close crosses with comfortable click targets. */
+button[aria-label^='Close' i]{min-width:2.5rem;min-height:2.5rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+button[aria-label^='Close' i] svg{width:1.625rem!important;height:1.625rem!important}
+button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
