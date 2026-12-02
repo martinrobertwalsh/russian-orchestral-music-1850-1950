@@ -49,6 +49,7 @@ type PendingPlayerAction =
   | { type: 'seekDirect'; seconds: number; shouldPlay: boolean };
 
 export interface YouTubeWorkPlayerController {
+  isLoading: boolean;
   videoId: string;
   iframeSrc: string;
   iframeRef: React.RefObject<HTMLIFrameElement | null>;
