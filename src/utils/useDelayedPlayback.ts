@@ -18,7 +18,7 @@ export function useDelayedPlayback(controller:PlaybackController):YouTubeWorkPla
  },[cancel]);
  useEffect(()=>{if(starting&&controller.isPlaying&&!controller.isBuffering&&controller.currentTime>startTime.current+2)setStarting(false);},[starting,controller.isPlaying,controller.isBuffering,controller.currentTime]);
  const schedule=useCallback((start:(player:PlaybackController)=>void,seconds?:number)=>{
-  cancel();latest.current.pause();pauseOtherAudios(latest.current.iframeRef.current);startTime.current=seconds??latest.current.currentTime;setWaiting(true);setStarting(true);
+  cancel();if(latest.current.isPlaying||latest.current.isBuffering)latest.current.pause();pauseOtherAudios(latest.current.iframeRef.current);startTime.current=seconds??latest.current.currentTime;setWaiting(true);setStarting(true);
   timer.current=window.setTimeout(()=>{timer.current=null;setWaiting(false);start(latest.current);},500);
  },[cancel]);
  const play=useCallback(()=>schedule(player=>player.play()),[schedule]);

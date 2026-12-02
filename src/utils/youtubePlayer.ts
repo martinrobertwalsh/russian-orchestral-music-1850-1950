@@ -583,7 +583,7 @@ export function useYouTubeWorkPlayer(
           if (wantPlayingRef.current) {
             setIsBuffering(true);
           }
-          if (prevState !== 3 && prevState !== 1) {
+          if (wantPlayingRef.current && prevState !== 3 && prevState !== 1) {
             pauseOtherAudios(iframeRef.current);
             onPlayStartRef.current?.();
           }
