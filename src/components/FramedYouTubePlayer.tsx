@@ -132,6 +132,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
       <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={() => { const home = Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button => ['HOME', 'BACK TO LIST'].includes(button.textContent?.trim() || '')); home?.click(); }} className="mb-2 inline-flex h-11 w-[52px] items-center justify-start pl-1 text-[#ad8b43] hover:text-[#8c6c2d] rounded focus-visible:outline-2 focus-visible:outline-amber-800 cursor-pointer"><svg viewBox="0 0 24 24" width="35" height="28" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 20h-9a4 4 0 0 1-4-4V4m-5 5 5-5 5 5"/></svg></button>
       <ComposerShareLink/>
       <AudioLoadingLabel player={player}/>
+      {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* 16:9 Video Viewport */}
         <div className={`relative w-full h-[200px] overflow-hidden rounded bg-stone-950 select-none`}>

@@ -50,6 +50,7 @@ type PendingPlayerAction =
 
 export interface YouTubeWorkPlayerController {
   isLoading: boolean;
+  playbackError?: string;
   videoId: string;
   iframeSrc: string;
   iframeRef: React.RefObject<HTMLIFrameElement | null>;
@@ -87,6 +88,7 @@ export function useYouTubeWorkPlayer(
   }
 
   const [iframeSrc, setIframeSrc] = useState<string>(() => buildYouTubeEmbedUrl(videoId, widgetIdRef.current, undefined, undefined, false));
+  const [playbackError,setPlaybackError]=useState<string|undefined>();
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [isCoverVisible, setIsCoverVisible] = useState<boolean>(true);
@@ -269,6 +271,7 @@ export function useYouTubeWorkPlayer(
 
   const executeReadyAction = useCallback(
     (action: PendingPlayerAction) => {
+      setPlaybackError(undefined);
       if (action.type === 'seekWithFade') {
         const clamped = Math.max(0, action.seconds);
         awaitingPostSeekPlayRef.current = true;
@@ -576,7 +579,7 @@ export function useYouTubeWorkPlayer(
             onPlayStartRef.current?.();
           }
         } else if (stateUpdate === 3) {
-          clearPlayFallbackTimer();
+          // Buffering is not successful playback; retain startup recovery.
           if (isFadingRef.current) {
             postCommand('setVolume', [0]);
           }
@@ -588,6 +591,7 @@ export function useYouTubeWorkPlayer(
             onPlayStartRef.current?.();
           }
         } else if (stateUpdate === 2) {
+          clearPlayFallbackTimer();
           // Ignore momentary pause emitted during active seek while playing
           if (wantPlayingRef.current && performance.now() < seekingGuardUntilRef.current) {
             return;
@@ -649,6 +653,7 @@ export function useYouTubeWorkPlayer(
   }, [cancelFade, clearPlayFallbackTimer]);
 
   const play = useCallback(() => {
+    setPlaybackError(undefined);
     pauseOtherAudios(iframeRef.current);
     onPlayStartRef.current?.();
     wantPlayingRef.current = true;
@@ -798,7 +803,18 @@ export function useYouTubeWorkPlayer(
     }
   }, [iframeSrc, startHandshakePolling]);
 
+  // A buffering response must never leave the interface loading indefinitely.
+  useEffect(()=>{
+    if(!isBuffering)return;
+    const timeout=window.setTimeout(()=>{
+      pause();
+      setPlaybackError('Playback did not start. Please retry.');
+    },15000);
+    return()=>window.clearTimeout(timeout);
+  },[isBuffering,pause]);
+
   return useDelayedPlayback({
+    playbackError,
     videoId,
     iframeSrc,
     iframeRef,
