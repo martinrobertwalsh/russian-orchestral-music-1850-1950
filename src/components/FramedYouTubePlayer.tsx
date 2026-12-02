@@ -1,4 +1,4 @@
-import {fadeOutBeforeReturn} from '../utils/fadeOutBeforeReturn';
+import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {ComposerShareLink} from './ComposerShareLink';
 import {FullRecordingCover} from './FullRecordingCover';
@@ -63,14 +63,11 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   titleCard,
 }) => {
   const isSample = aspectClassName.includes('square');
-  const leavingRef=React.useRef(false);
-  const cancelLeaveRef=React.useRef<(()=>void)|null>(null);
-  useEffect(()=>()=>cancelLeaveRef.current?.(),[]);
+  const latestPlayer=React.useRef(player);latestPlayer.current=player;
+  useEffect(()=>registerNavigationPlayer(()=>latestPlayer.current),[]);
   const returnToList=()=>{
-    if(leavingRef.current)return;
     const home=Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button=>['HOME','BACK TO LIST'].includes(button.textContent?.trim()||''));
-    if(!home)return;leavingRef.current=true;
-    cancelLeaveRef.current=fadeOutBeforeReturn(player,()=>home.click());
+    home?.click();
   };
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
   useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
