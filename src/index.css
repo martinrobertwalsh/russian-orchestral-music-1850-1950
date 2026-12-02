@@ -225,6 +225,3 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 /* Compact equal-width navigation buttons, centred on wide screens. */
 .country-action-bar{width:100%;max-width:32rem!important}
 
-/* Gold return to composer cards, matching the selected design. */
-button.player-composers-back[aria-label='Back to previous page']{width:auto;max-width:100%;height:52px!important;margin-bottom:.5rem!important;padding:0;font-size:28px;font-weight:400;line-height:1}
-button.player-composers-back svg{flex-shrink:0}
