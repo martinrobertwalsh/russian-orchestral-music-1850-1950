@@ -12,7 +12,7 @@ export function ContactModal({isOpen,onClose}:{isOpen:boolean;onClose:()=>void})
                   <div className="text-xs font-serif uppercase tracking-widest text-amber-900 mb-1">
                     Correspondence & Collaboration
                   </div>
-                  <h2 className="font-serif text-3xl font-bold text-stone-900">
+                  <h2 className="font-serif text-3xl font-bold text-stone-900" style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
                     Contact & Enquiries
                   </h2>
                 </div>
