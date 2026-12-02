@@ -85,7 +85,7 @@ export function useYouTubeWorkPlayer(
     widgetIdRef.current = nextWidgetInstanceId++;
   }
 
-  const [iframeSrc, setIframeSrc] = useState<string>('');
+  const [iframeSrc, setIframeSrc] = useState<string>(() => buildYouTubeEmbedUrl(videoId, widgetIdRef.current, undefined, undefined, false));
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(false);
   const [isCoverVisible, setIsCoverVisible] = useState<boolean>(true);
