@@ -247,3 +247,5 @@ button.player-composer-return svg{flex-shrink:0}
 /* Half-size composer return graphic; retain a comfortable tap target. */
 button.player-composer-return[aria-label='Back to previous page']{font-size:12px!important;gap:.625rem!important;min-height:44px;height:44px!important}
 button.player-composer-return svg{width:55px!important;height:16px!important}
+
+button.player-composer-return[aria-label='Back to previous page']{font-weight:700!important}
