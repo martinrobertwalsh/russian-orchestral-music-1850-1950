@@ -238,3 +238,8 @@ button.player-composer-return svg{flex-shrink:0}
 @keyframes carousel-arrival{from{opacity:0}to{opacity:1}}
 .carousel-arrival-fade{animation:carousel-arrival 1.5s ease-out}
 @media(prefers-reduced-motion:reduce){.carousel-arrival-fade{animation:none}}
+
+/* Centre collection navigation on desktop and omit it on phones. */
+#carousel-top-controls{grid-column:2!important;justify-content:center!important}
+.carousel-navigation-controls{justify-content:center!important}
+@media(max-width:639px){#carousel-top-controls,.carousel-navigation-controls{display:none!important}}

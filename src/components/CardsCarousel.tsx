@@ -198,7 +198,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
     <div className="space-y-6 carousel-arrival-fade">
       {/* Top Controls: Navigation Arrows & Position Counter */}
       {((controls: React.ReactNode)=>controlsHost?createPortal(controls,controlsHost):controls)(
-      <div className={`flex items-center ${centerControls ? 'justify-center' : 'justify-start'}`}>
+      <div className={`carousel-navigation-controls flex items-center ${centerControls ? 'justify-center' : 'justify-start'}`}>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <button
