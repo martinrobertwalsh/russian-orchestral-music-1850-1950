@@ -172,3 +172,7 @@ article h1{font-size:1.40625rem!important;line-height:1.2!important}
 /* Also fade content in when arriving from the country menu. */
 main{animation:collection-fade-in 1500ms ease-out}
 @media(prefers-reduced-motion:reduce){main{animation:none}}
+
+/* Keep composer names closer to the top of their pages. */
+article:has(h1){padding-top:1rem!important}
+article h1{margin-top:0!important}
