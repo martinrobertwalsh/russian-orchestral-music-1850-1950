@@ -139,7 +139,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   return (
     <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><svg viewBox="0 0 170 42" width="110" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button>
+      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><svg viewBox="0 0 170 42" width="55" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button>
       <ComposerShareLink/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
