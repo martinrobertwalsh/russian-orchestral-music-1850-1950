@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import {transformSync} from 'esbuild';
 function declaration(source,name){
  const start=source.indexOf('const '+name);if(start<0)throw Error('Missing '+name);
@@ -20,13 +19,6 @@ for(const [file,name,collection] of [['ArchiveTab','ARCHIVE_ARTICLES','archive']
 }
 fs.mkdirSync('src/data',{recursive:true});fs.writeFileSync('src/data/shareCatalog.json',JSON.stringify(catalog,null,2)+'\n');
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-for(const item of catalog){
- const title=item.name+' — '+item.work;const description='Listen to '+item.work+' by '+item.name+' ('+item.dates+'). Forgotten orchestral music 1850–1950.';
- const image=new URL(item.image,origin).href;const destination=base+'?collection='+item.collection+'&composer='+encodeURIComponent(item.id);
- const tags=[['property','og:title',title],['property','og:description',description],['property','og:type','article'],['property','og:url',item.url],['property','og:image',image],['property','og:image:alt',item.name],['property','og:site_name','Forgotten Composers'],['name','twitter:card','summary'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image',image]].map(([attr,key,value])=>'<meta '+attr+'="'+key+'" content="'+escapeHtml(value)+'">').join('\n');
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+'</title><meta name="description" content="'+escapeHtml(description)+'">'+tags+'<link rel="canonical" href="'+item.url+'"></head><body><h1>'+escapeHtml(item.name)+'</h1><p>'+escapeHtml(item.work)+'</p><a href="'+escapeHtml(destination)+'">Open recording</a><script>location.replace('+JSON.stringify(destination)+')</script></body></html>';
- const dir=path.join('public','share',item.collection,item.id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
-}
 let html=fs.readFileSync('index.html','utf8');
 const defaultImage=catalog[0]?new URL(catalog[0].image,origin).href:origin+base+'queens-hall-no-caption.webp';
 for(const [property,value] of [['og:url',origin+base],['og:image',defaultImage],['og:image:alt','Forgotten Composers'],['og:site_name','Forgotten Composers']]){if(!html.includes('property="'+property+'"'))html=html.replace('</head>','<meta property="'+property+'" content="'+escapeHtml(value)+'">\n</head>');}
