@@ -8,3 +8,6 @@ coverage/
 !.env.example
 
 .aistudio/
+
+# Share previews are generated before each production build.
+public/share/

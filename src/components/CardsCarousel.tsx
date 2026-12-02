@@ -1,3 +1,4 @@
+import {useSharedComposer} from '../utils/shareNavigation';
 import {carouselPortrait} from '../utils/carouselPortrait';
 import { createPortal } from 'react-dom';
 import React, { useLayoutEffect, useRef, useState, useEffect, useCallback, useMemo } from 'react';
@@ -41,6 +42,8 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Full Works Composers (A–Z)',
 }) => {
+  const selectCard=(id:string)=>{try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
+  useSharedComposer(cards,selectCard);
   const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
   useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -261,7 +264,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     ? undefined
                     : () => {
                         if (!hasDraggedRef.current) {
-                          onSelectCard(article.id);
+                          selectCard(article.id);
                           window.scrollTo({ top: 380, behavior: 'smooth' });
                         }
                       }
@@ -406,7 +409,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                       onClick={() => {
                         setIsAlphaModalOpen(false);
                         if (onSelectCard) {
-                          onSelectCard(card.id);
+                          selectCard(card.id);
                           window.scrollTo({ top: 380, behavior: 'smooth' });
                         } else {
                           const idx = cards.findIndex((c) => c.id === card.id);

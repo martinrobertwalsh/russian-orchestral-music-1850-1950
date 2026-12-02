@@ -1,3 +1,4 @@
+import {initialSharedCollection} from './utils/shareNavigation';
 import {PageLoadBoundary} from './components/PageLoadBoundary';
 import {CollectionBrowser} from './components/CollectionBrowser';
 import {ContactModal} from './components/ContactModal';
@@ -9,7 +10,7 @@ import {WelcomeModal} from './components/WelcomeModal';
 import {trackPage} from './lib/analytics';
 type Tab='home'|'welcome'|'to-follow'|'archive'|'contact';
 export default function App(){
- const [collection,setCollection]=useState<'archive'|'to-follow'>('archive');
+ const [collection,setCollection]=useState<'archive'|'to-follow'>(initialSharedCollection);
  const [collectionReset,setCollectionReset]=useState(0);
 
  const [activeTab,setActiveTab]=useState<Tab>('home');
