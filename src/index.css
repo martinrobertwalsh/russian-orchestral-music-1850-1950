@@ -176,3 +176,8 @@ main{animation:collection-fade-in 1500ms ease-out}
 /* Keep composer names closer to the top of their pages. */
 article:has(h1){padding-top:1rem!important}
 article h1{margin-top:0!important}
+
+/* Tighter spacing around composer headings and recording players. */
+article:has(h1)>div>header{margin-bottom:0.75rem!important;padding-bottom:0.5rem!important}
+.full-recording-player,.sample-recording-player{margin-top:0.5rem!important}
+button[aria-label='Back to previous page']{height:2rem!important;margin-bottom:0.125rem!important}
