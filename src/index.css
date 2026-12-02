@@ -216,3 +216,8 @@ article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
 .audio-work-link .audio-work-status{margin-left:auto}
 article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0}
 @media(max-width:639px){.audio-work-link{max-width:100%}article [id$="-audio-selector"]{max-width:100%}}
+
+/* Four navigation buttons fit the mobile width. */
+.country-action-bar>button,.country-action-bar>div>button{width:100%!important;min-width:0;white-space:normal}
+.country-action-bar>div{min-width:0}
+@media(max-width:359px){.country-action-bar>button,.country-action-bar>div>button{font-size:10px;letter-spacing:.025em}}
