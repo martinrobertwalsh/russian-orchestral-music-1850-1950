@@ -162,7 +162,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           )}
 
           {/* Clean Archival Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
-          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover playing={player.isPlaying} caption={caption} title={title} details={titleCard} sample={aspectClassName.includes('square')}/></div>}
+          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover caption={caption} title={title} details={titleCard} sample={aspectClassName.includes('square')}/></div>}
           {player.isCoverVisible && (
             <button
               type="button"
@@ -171,7 +171,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               title={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
               aria-label={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
             >
-              <FullRecordingCover playing={player.isPlaying} caption={caption} title={title} details={titleCard} sample={aspectClassName.includes('square')}/>
+              <FullRecordingCover caption={caption} title={title} details={titleCard} sample={aspectClassName.includes('square')}/>
               <div className={'hidden'}>
                 <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                   {player.isBuffering ? (

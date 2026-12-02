@@ -1,8 +1,7 @@
-import catalog from '../data/shareCatalog.json';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
-export function FullRecordingCover({title,details,sample=false,caption,playing=false}:{title:string;details?:CoverDetails;sample?:boolean;caption?:React.ReactNode;playing?:boolean}){
+export function FullRecordingCover({title,details,sample=false,caption}:{title:string;details?:CoverDetails;sample?:boolean;caption?:React.ReactNode}){
  const root=useRef<HTMLDivElement>(null);
  const [discovered,setDiscovered]=useState<CoverDetails>({});
  useEffect(()=>{
@@ -40,14 +39,8 @@ export function FullRecordingCover({title,details,sample=false,caption,playing=f
    paragraph.querySelectorAll('a').forEach(link=>{if(link.querySelector('.audio-work-reference')){const span=document.createElement('span');span.append(...Array.from(link.childNodes));link.replaceWith(span);}});
   });
  },[plainWork]);
- const composer=cover.composerName||title.split(/\s+[—–-]\s+/)[0];
- const photo=cover.portraitSrc||catalog.find(entry=>entry.name===composer||title.startsWith(entry.name+' —'))?.image;
- const [photoVisible,setPhotoVisible]=useState(false);
- useEffect(()=>{if(!playing){setPhotoVisible(false);return;}const timer=window.setTimeout(()=>setPhotoVisible(true),30);return()=>window.clearTimeout(timer);},[playing,photo]);
- const portraitCover=photoVisible&&Boolean(photo);
- return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center overflow-hidden" style={{containerType:'inline-size',paddingBottom:sample?'8%':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif",color:portraitCover?'#e5c16b':undefined,transition:'color 3s ease'}}>
-  {photo&&<div aria-hidden="true" className="absolute inset-0" style={{opacity:portraitCover?1:0,transition:'opacity 3s ease',background:'#211c16'}}><img src={photo} alt="" className="absolute inset-0 w-full h-full object-contain"/><div className="absolute inset-0 bg-black/50"/></div>}
-  <div className="relative w-full flex flex-col items-center justify-center" style={{textShadow:portraitCover?'0 2px 5px #000':undefined,transition:'text-shadow 3s ease'}}>
+ return <div ref={root} className="relative w-full h-full bg-white text-stone-900 flex flex-col items-center justify-center px-[8%] text-center" style={{containerType:'inline-size',paddingBottom:sample?'8%':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
+  <div className="w-full flex flex-col items-center justify-center">
    <div style={{fontSize:plainWork.length>65?'7.25cqw':'10cqw',lineHeight:1.15}}>{plainWork}</div>
    {cover.workDate&&<div style={{fontSize:'5cqw',lineHeight:1.1,marginTop:'1cqw'}}>{cover.workDate}</div>}
    <div style={{fontSize:'6.75cqw',lineHeight:1.12,marginTop:'2cqw'}}>{cover.composerName}</div>
