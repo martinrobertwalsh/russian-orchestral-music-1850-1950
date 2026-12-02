@@ -1,3 +1,4 @@
+import {useComposerPage} from '../utils/useComposerPage';
 import {CountryMenuLinks} from './CountryMenuLinks';
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
@@ -19,6 +20,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   archiveTotal,
   toFollowTotal,
 }) => {
+  const isComposerPage=useComposerPage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -64,7 +66,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_6px_14px_-2px_rgba(28,25,23,0.40),0_3px_6px_-1px_rgba(28,25,23,0.26)] hover:shadow-[0_8px_18px_-2px_rgba(28,25,23,0.48),0_4px_8px_-1px_rgba(28,25,23,0.32)]'
           }`}
         >
-          HOME
+          {isComposerPage ? 'BACK TO LIST' : 'HOME'}
         </button>
           
 
