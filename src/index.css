@@ -187,3 +187,8 @@ button[aria-label='Back to previous page']{height:2rem!important;margin-bottom:0
 [data-country-menu]>div{color:#766344;border-color:#cdbd9c}
 [data-country-menu] a{color:#493b29;border-color:rgba(164,137,91,.23)}
 [data-country-menu] a:hover,[data-country-menu] a:focus-visible{background-color:#e8d9ba;color:#694b1c}
+
+/* Gentle enlargement of menu rows without changing column layout. */
+[data-country-menu] a{transition:transform 180ms ease,background-color 180ms ease,color 180ms ease;transform-origin:center}
+[data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:scale(1.035)}
+@media(prefers-reduced-motion:reduce){[data-country-menu] a{transition:none}}
