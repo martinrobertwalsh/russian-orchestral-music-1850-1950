@@ -227,3 +227,6 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 
 
 button.player-list-back[aria-label='Back to previous page']{display:inline-flex;flex-direction:row!important;align-items:center;gap:.75rem;width:auto;height:48px!important;margin-bottom:.5rem!important;padding:0}
+
+/* Recording covers provide the composer details; omit the duplicate page heading. */
+article header:has(h1){display:none!important}
