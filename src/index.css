@@ -200,3 +200,7 @@ button[aria-label='Close menu']{font-size:2rem!important;line-height:1}
 
 /* Cormorant typography throughout the welcome popup. */
 [aria-labelledby='welcome-modal-title'],[aria-labelledby='welcome-modal-title'] *{font-family:'Cormorant Garamond',Georgia,serif!important}
+
+/* Compact introductions now that portraits remain on the carousel only. */
+article:has(h1) section[id$="-bio"]>div:first-child{margin-top:0.75rem!important}
+article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
