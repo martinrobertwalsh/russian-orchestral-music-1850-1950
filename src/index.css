@@ -209,3 +209,10 @@ article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
 @keyframes audio-loading-pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .audio-loading-label{animation:audio-loading-pulse 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.audio-loading-label{animation:none}}
+
+/* Consistent audio-link boxes that fit narrow screens. */
+.audio-work-link{display:flex!important;align-items:center;justify-content:space-between;gap:.5rem;box-sizing:border-box;width:100%!important;max-width:28rem;min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.audio-work-link>div{flex:1;min-width:0}
+.audio-work-link .audio-work-status{margin-left:auto}
+article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0}
+@media(max-width:639px){.audio-work-link{max-width:100%}article [id$="-audio-selector"]{max-width:100%}}
