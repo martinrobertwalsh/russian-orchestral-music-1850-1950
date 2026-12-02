@@ -225,3 +225,5 @@ article [id$="-audio-selector"]{width:100%!important;max-width:28rem;min-width:0
 /* Compact equal-width navigation buttons, centred on wide screens. */
 .country-action-bar{width:100%;max-width:32rem!important}
 
+
+button.player-list-back[aria-label='Back to previous page']{display:inline-flex;flex-direction:row!important;align-items:center;gap:.75rem;width:auto;height:48px!important;margin-bottom:.5rem!important;padding:0}

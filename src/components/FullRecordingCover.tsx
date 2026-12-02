@@ -1,4 +1,3 @@
-import catalog from '../data/shareCatalog.json';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
@@ -40,11 +39,7 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
    paragraph.querySelectorAll('a').forEach(link=>{if(link.querySelector('.audio-work-reference')){const span=document.createElement('span');span.append(...Array.from(link.childNodes));link.replaceWith(span);}});
   });
  },[plainWork]);
- const composer=cover.composerName||title.split(/\s+[—–-]\s+/)[0];
- const entry=catalog.find(item=>item.name===composer||title.startsWith(item.name+' —')||title.startsWith(item.name+' -'));
- const photo=cover.portraitSrc||entry?.image;
  return <div ref={root} className="relative w-full h-full flex flex-col items-center justify-center px-[8%] text-center overflow-hidden" style={{containerType:'inline-size',paddingBottom:sample?'8%':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif",backgroundColor:'#211c16',color:'#e5c16b'}}>
-  {photo&&<><img src={photo} alt="" className="absolute inset-0 w-full h-full object-contain"/><div aria-hidden="true" className="absolute inset-0" style={{background:'linear-gradient(90deg,rgba(20,16,11,.25),rgba(20,16,11,.58) 50%,rgba(20,16,11,.25))'}}/></>}
   <div className="relative w-full flex flex-col items-center justify-center" style={{textShadow:'0 2px 5px #000, 0 0 12px rgba(0,0,0,.8)'}}>
    <div style={{fontSize:plainWork.length>65?'7.25cqw':'10cqw',lineHeight:1.15}}>{plainWork}</div>
    {cover.workDate&&<div style={{fontSize:'5cqw',lineHeight:1.1,marginTop:'1cqw'}}>{cover.workDate}</div>}
