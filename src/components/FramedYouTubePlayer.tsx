@@ -1,3 +1,4 @@
+import {fadeOutBeforeReturn} from '../utils/fadeOutBeforeReturn';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {ComposerShareLink} from './ComposerShareLink';
 import {FullRecordingCover} from './FullRecordingCover';
@@ -62,6 +63,15 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   titleCard,
 }) => {
   const isSample = aspectClassName.includes('square');
+  const leavingRef=React.useRef(false);
+  const cancelLeaveRef=React.useRef<(()=>void)|null>(null);
+  useEffect(()=>()=>cancelLeaveRef.current?.(),[]);
+  const returnToList=()=>{
+    if(leavingRef.current)return;
+    const home=Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button=>['HOME','BACK TO LIST'].includes(button.textContent?.trim()||''));
+    if(!home)return;leavingRef.current=true;
+    cancelLeaveRef.current=fadeOutBeforeReturn(player,()=>home.click());
+  };
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
   useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
@@ -129,7 +139,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   return (
     <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={() => { const home = Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button => ['HOME', 'BACK TO LIST'].includes(button.textContent?.trim() || '')); home?.click(); }} className="player-composer-return inline-flex items-center justify-start gap-5 text-[#b99a52] hover:text-[#997a36] font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><svg viewBox="0 0 170 42" width="110" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button>
+      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-[#b99a52] hover:text-[#997a36] font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><svg viewBox="0 0 170 42" width="110" height="32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button>
       <ComposerShareLink/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
