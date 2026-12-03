@@ -259,17 +259,17 @@ article:has(h1){padding-top:.25rem!important}
 article .full-recording-player,article .sample-recording-player{margin-top:0!important}
 
 /* Parchment return button matching the composer index reference. */
-button.player-composer-return[aria-label='Composer index']{width:auto;min-height:56px;height:auto!important;margin-bottom:.5rem!important;padding:12px 16px!important;gap:5px!important;border:0;border-radius:5px;background:#f2e8d3;color:#65513b;font-family:Arial,sans-serif;font-size:16px!important;font-weight:400!important;letter-spacing:0;line-height:1.4;box-shadow:none;transition:background-color 180ms ease}
+button.player-composer-return[aria-label='Composer index']{width:auto;min-height:44px;height:auto!important;margin-bottom:.5rem!important;padding:6px 10px!important;gap:5px!important;border:0;border-radius:5px;background:#f2e8d3;color:#65513b;font-family:Arial,sans-serif;font-size:14px!important;font-weight:400!important;letter-spacing:0;line-height:1.4;box-shadow:none;transition:background-color 180ms ease}
 button.player-composer-return[aria-label='Composer index']:hover{background:#e9dcc1;color:#51402d}
 button.player-composer-return[aria-label='Composer index']:focus-visible{outline:2px solid #aa853c;outline-offset:3px}
-.composer-index-symbol{font-family:'Segoe UI Symbol','Noto Music',serif;font-size:18px;white-space:nowrap}
+.composer-index-symbol{font-family:'Segoe UI Symbol','Noto Music',serif;font-size:16px;white-space:nowrap}
 
 /* Composer and work details beneath the composer-index button. */
 .player-details{clear:both;margin:8px 0 16px;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;color:#1c1917}
-.player-composer-name{font-size:36px;font-weight:400;line-height:1.15}
+.player-composer-name{font-size:44px;font-weight:400;line-height:1.15}
 .player-composer-dates{margin-top:3px;font-size:16px;line-height:1.3;color:#66594a}
 .player-work-title{margin-top:10px;font-size:24px;color:#b08a36;font-weight:400;line-height:1.2}
-@media(max-width:480px){.player-composer-name{font-size:30px}.player-work-title{font-size:22px}}
+@media(max-width:480px){.player-composer-name{font-size:36px}.player-work-title{font-size:22px}}
 
 /* Three destinations remain in the country navigation. */
 .country-action-bar{max-width:24rem!important}

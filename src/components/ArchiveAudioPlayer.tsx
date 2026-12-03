@@ -29,12 +29,12 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
   {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src}/>
-  <div className="rounded-lg border border-[#b08a36] bg-white p-3.5 sm:p-4">
-   <div className="font-serif text-lg tracking-wider text-amber-900 mb-2">AUDIO REALISATION ♫</div>
-   <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] p-3 text-left font-serif text-lg cursor-pointer" aria-label={`Play or pause ${title}`}>
+  <div className="rounded-lg border border-[#b08a36] bg-white p-3">
+   <div className="font-serif text-base leading-5 tracking-wider text-amber-900 mb-1">AUDIO REALISATION ♫</div>
+   <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] px-2 py-1 text-left font-serif text-lg leading-6 cursor-pointer" aria-label={`Play or pause ${title}`}>
     <span>{title}</span><span className="flex items-center gap-2 shrink-0"><span role="status" className="text-xs text-amber-900">{loading?'LOADING…':''}</span><Volume2 size={18}/></span>
    </button>
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="w-full mt-3" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px] mt-1.5" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {sample&&<p className="mt-2 font-serif text-sm tracking-wider text-amber-900">SAMPLE ONLY</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={toggle} className="underline cursor-pointer">Retry</button></p>}
   </div>

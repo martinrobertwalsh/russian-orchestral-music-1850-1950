@@ -140,8 +140,8 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
-        {/* 16:9 Video Viewport */}
-        <div className={`relative w-full h-[200px] overflow-hidden rounded bg-stone-950 select-none`}>
+        {/* Recording cover and video viewport */}
+        <div className={`relative w-full h-[120px] overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
             ref={player.iframeRef}
             id={iframeId}
@@ -179,7 +179,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
             >
               <FullRecordingCover caption={caption} title={title} details={titleCard} sample={aspectClassName.includes('square')}/>
               <div className={'hidden'}>
-                <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
+                <span className="w-10 h-10 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
                   {player.isBuffering ? (
                     <Loader2 className="w-6 h-6 animate-spin text-[#FAF8F5]" />
                   ) : (
