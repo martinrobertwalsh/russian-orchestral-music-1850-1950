@@ -20,7 +20,9 @@ function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNo
   if(child.type==='hr')return null;
   if(moveOverview&&isOverviewHeading(child))return null;
   const content=withoutLinks(child.props.children,moveOverview);
-  if(moveOverview&&child.type==='div'&&React.Children.toArray(child.props.children).some(isOverviewHeading)&&!React.Children.toArray(content).length)return null;
+  const isLayout=child.type===React.Fragment
+   || (typeof child.type==='string'&&/^(?:article|section|main|header|footer|div|p)$/.test(child.type));
+  if(isLayout&&!React.Children.toArray(content).some(node=>typeof node!=='string'||node.trim()))return null;
   if(child.type==='a')return <>{content}</>;
   return child.props.children===undefined?child:React.cloneElement(child,{},content);
  });
@@ -123,7 +125,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
        ))}
       </ul>}
       {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work overview</h3>}
-      {label==='CONTEXT'?<InAboutPopup.Provider value>{withoutLinks(children,showOverview)}</InAboutPopup.Provider>:children}
+      {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{withoutLinks(children,showOverview)}</div></InAboutPopup.Provider>:children}
      </div>
     </div>
    </div>,document.body)}

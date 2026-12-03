@@ -283,6 +283,14 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .recording-reading-content>[data-work-about]:first-child{margin-top:0;padding-top:0;border-top:0}
 .recording-context-content :is(h1,h2,h3,h4,h5,h6,[role="heading"]){color:#78350f}
 .recording-context-content>:first-child{margin-top:0}
+/* Recording sections can retain page spacing after their player is lifted out. */
+.recording-context-notes [data-work-about],
+.recording-context-notes > :first-child,
+.recording-context-notes > :first-child > :first-child,
+.recording-context-notes > :first-child > :first-child > :first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
 
 
 /* Keep the popup frame and control outlines while suppressing content rules. */
