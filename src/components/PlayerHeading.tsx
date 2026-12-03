@@ -11,10 +11,6 @@ const withoutOpus=(value:string)=>value.replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s
 const dateIn=(value:string)=>withoutOpus(value).match(/\(([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*)\)/i)?.[1]?.trim()??'';
 const withoutDate=(value:string)=>withoutOpus(value).replace(/\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)/gi,'').replace(/\s*[–—-]\s*$/,'').trim();
 
-function withoutSymphonyKey(work:string):string {
-  return work.replace(/(\bSymphon(?:y|ie)(?:\s+No\.?\s*\d+)?)\s+in\s+[A-G](?:\s*[-.]?\s*(?:flat|sharp)\b|[♭♯])?(?:\s+(?:major|minor)\b)?(?=\s|$|[.,:;()"'“”‘’–—])/gi,'$1');
-}
-
 
 export const ShowComposerHeading=createContext(true);
 
@@ -49,6 +45,6 @@ export function PlayerHeading({title,caption,source=''}:{title:string;caption?:R
   },[title,captionText,source]);
   return <div ref={root} className="player-details" aria-label="Recording details">
     {showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
-    <div className="player-work-title" role="heading" aria-level={2}>{withoutSymphonyKey(details.work)}{details.date&&` (${details.date})`}</div>
+    <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
   </div>;
 }
