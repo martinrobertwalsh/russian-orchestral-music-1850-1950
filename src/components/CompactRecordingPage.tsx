@@ -36,12 +36,12 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
  let recording:number|undefined;
  top.forEach((node,index)=>{
   if(players.has(index)){
-   if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)}/>);
+   if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?<>{heading}{biography}</>:undefined}/>);
    recording=players.get(index);
   }
   const playerIndex=players.get(index);
   recordingTop.push(playerIndex===undefined?node:<ShowComposerHeading.Provider key={playerIndex} value={playerIndex===0}>{node}</ShowComposerHeading.Provider>);
  });
- if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)}/>);
- return React.cloneElement(article,{},<div className="max-w-4xl mx-auto">{heading&&<header>{heading}</header>}<div className="w-full space-y-6 text-left">{recordingTop}</div><ReadingButton label="Biography">{heading}{biography}</ReadingButton>{overlays}</div>);
+ if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)} biography={recording===0?<>{heading}{biography}</>:undefined}/>);
+ return React.cloneElement(article,{},<div className="max-w-4xl mx-auto">{heading&&<header>{heading}</header>}<div className="w-full space-y-6 text-left">{recordingTop}</div>{recording===undefined&&<ReadingButton label="Biography">{heading}{biography}</ReadingButton>}{overlays}</div>);
 }

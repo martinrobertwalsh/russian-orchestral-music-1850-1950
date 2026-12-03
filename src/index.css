@@ -276,7 +276,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 .recording-score-snippets{display:flex;flex-wrap:wrap;align-items:start;gap:.6rem}
 .recording-snippet-control{display:contents}
-.recording-snippet-control>button,.recording-about-button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:28px;padding:5px 12px;border:1px solid #d6d3d1;border-radius:5px;background:#fff;color:#78350f;font:600 12px/1.25 Arial,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:none}
+.recording-snippet-control>button,.recording-reading-button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:28px;padding:5px 12px;border:1px solid #d6d3d1;border-radius:5px;background:#fff;color:#78350f;font:600 12px/1.25 Arial,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:none}
 .recording-snippet-control>button>svg{width:12px;height:12px}
-.recording-snippet-control>button:hover,.recording-about-button:hover{background:#fffbeb;border-color:#a68a56}
+.recording-snippet-control>button:hover,.recording-reading-button:hover{background:#fffbeb;border-color:#a68a56}
 .recording-reading-content>[data-work-about]:first-child{margin-top:0;padding-top:0;border-top:0}

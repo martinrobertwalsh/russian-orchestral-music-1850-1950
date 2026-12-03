@@ -91,7 +91,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
   return()=>{document.body.style.overflow=previous;window.removeEventListener('keydown',onKey);trigger.current?.focus({preventScroll:true});};
  },[open]);
  return <>
-  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={show} className={label==='CONTEXT'?'recording-about-button':'mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer'}>{label}</button>
+  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={show} className="recording-reading-button">{label}</button>
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
@@ -115,18 +115,19 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
  </>;
 }
 
-export function RecordingLinks({work}:{work?:WorkReading}){
+export function RecordingLinks({work,biography}:{work?:WorkReading;biography?:React.ReactNode}){
  return <div className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
   <ReadingButton label="CONTEXT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are available.</p>}</ReadingButton>
+  {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
  </div>;
 }
 
 export function ReadOnPopup({children,recordings}:{id:string;children:React.ReactNode;recordings?:React.ReactNode[]}){
  const {biography,works,overlays}=splitRecordingReading(children);
  return <>
-  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)}/>}
-  <ReadingButton label="Biography">{biography}</ReadingButton>
+  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)} biography={index===0?biography:undefined}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)} biography={biography}/>}
+  {recordings?.length===0&&<ReadingButton label="Biography">{biography}</ReadingButton>}
   {overlays}
  </>;
 }
