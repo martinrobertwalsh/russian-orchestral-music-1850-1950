@@ -1,6 +1,6 @@
 import React from 'react';
 const countries=[
- {name:'Britain',repository:'british-composers-orchestral-music-1850-1950',flag:'gb',complete:7,sample:4},
+ {name:'Britain',repository:'british-composers-orchestral-music-1850-1950',flag:'gb',complete:9,sample:2},
  {name:'France',repository:'french-orchestral-music-1850-1950',flag:'fr',complete:1,sample:2},
  {name:'Belgium',repository:'belgian-orchestral-music-1850-1950',flag:'be',complete:0,sample:1},
  {name:'Russia',repository:'russian-orchestral-music-1850-1950',flag:'ru',complete:1,sample:0},
