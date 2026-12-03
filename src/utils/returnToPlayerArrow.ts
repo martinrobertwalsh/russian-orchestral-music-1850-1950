@@ -2,7 +2,7 @@
 export function returnToPlayerArrow(trigger:HTMLElement|null){
  const article=trigger?.closest('article');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  const arrow=article?.querySelector<HTMLButtonElement>('button[aria-label="Back to previous page"]');
+  const arrow=article?.querySelector<HTMLButtonElement>('button[aria-label="Composer index"]');
   if(!arrow)return;
   arrow.focus({preventScroll:true});
   const nav=document.querySelector<HTMLElement>('nav:has(> .country-action-bar)');

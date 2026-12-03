@@ -1,0 +1,47 @@
+import React,{useLayoutEffect,useRef,useState} from 'react';
+import catalog from '../data/shareCatalog.json';
+
+function textOf(node:React.ReactNode):string {
+  if(typeof node==='string'||typeof node==='number')return String(node);
+  if(Array.isArray(node))return node.map(textOf).join(' ');
+  return React.isValidElement<{children?:React.ReactNode}>(node)?textOf(node.props.children):'';
+}
+const normal=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
+const withoutOpus=(value:string)=>value.replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s*[,;]\s*No\.?\s*\d+)?/gi,'').replace(/\(\s*\)/g,'').replace(/\s*[,;]\s*(?=\(|$)/g,' ').replace(/\s{2,}/g,' ').trim();
+const dateIn=(value:string)=>withoutOpus(value).match(/\(([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*)\)/i)?.[1]?.trim()??'';
+const withoutDate=(value:string)=>withoutOpus(value).replace(/\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)/gi,'').replace(/\s*[–—-]\s*$/,'').trim();
+
+/** Keep recording headings visible even when the biography popup is closed. */
+export function PlayerHeading({title,caption,source=''}:{title:string;caption?:React.ReactNode;source?:string}) {
+  const root=useRef<HTMLDivElement>(null);
+  const [details,setDetails]=useState({name:'',dates:'',work:withoutDate(title),date:dateIn(title)});
+  const captionText=textOf(caption);
+  useLayoutEffect(()=>{
+    const article=root.current?.closest('article');
+    const heading=article?.querySelector('h1')?.textContent?.trim()??'';
+    const dates=heading.match(/\(?([12]\d{3}\s*[–—-]\s*[12]\d{3})\)?/)?.[1]??'';
+    const name=heading.replace(/\s*\(?[12]\d{3}\s*[–—-]\s*[12]\d{3}\)?/,'').trim();
+    const routeId=(window.location.pathname.split('/share/')[1]??'').split('/')[1]||new URLSearchParams(window.location.search).get('composer');
+    let selectedId='';try{selectedId=sessionStorage.getItem('fc-current-composer:'+import.meta.env.BASE_URL)??'';}catch{}
+    const item=catalog.find(entry=>normal(entry.name)===normal(name))
+      ??catalog.find(entry=>entry.id===routeId)
+      ??catalog.find(entry=>entry.id===selectedId)
+      ??catalog.find(entry=>normal(source).includes(normal(entry.id)));
+    const composer=name||item?.name||'';
+    let work=title;
+    const parts=title.split(/\s+[—–-]\s+/);
+    const surname=composer.split(/\s+/).at(-1)??'';
+    if(parts.length>1&&composer&&(normal(parts[0])===normal(composer)||normal(parts[0]).endsWith(normal(surname))))work=parts.slice(1).join(' — ');
+    else if(composer&&normal(work).startsWith(normal(composer)))work=work.slice(composer.length).replace(/^\s*[—–:-]?\s*/,'');
+    else if(surname&&work.startsWith(surname+' '))work=work.slice(surname.length+1);
+    work=withoutDate(work);
+    const segment=item?.work.split(/\s*[·;]\s*/).find(value=>{const a=normal(withoutDate(value)),b=normal(work);return a===b||(a.length>5&&b.length>5&&(a.includes(b)||b.includes(a)));});
+    const preceding=Array.from(article?.querySelectorAll('h2')??[]).filter(element=>root.current&&Boolean(element.compareDocumentPosition(root.current)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)?.textContent??'';
+    setDetails({name:composer,dates:dates||item?.dates||'',work,date:dateIn(title)||dateIn(captionText)||dateIn(segment??'')||dateIn(preceding)});
+  },[title,captionText,source]);
+  return <div ref={root} className="player-details" aria-label="Recording details">
+    {details.name&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}</div>}
+    {details.dates&&<div className="player-composer-dates">{details.dates}</div>}
+    <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
+  </div>;
+}

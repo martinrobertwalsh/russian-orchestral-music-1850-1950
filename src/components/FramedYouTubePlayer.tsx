@@ -1,3 +1,4 @@
+import {PlayerHeading} from './PlayerHeading';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {ComposerShareLink} from './ComposerShareLink';
@@ -65,10 +66,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   const isSample = aspectClassName.includes('square');
   const latestPlayer=React.useRef(player);latestPlayer.current=player;
   useEffect(()=>registerNavigationPlayer(()=>latestPlayer.current),[]);
-  const returnToList=()=>{
-    const home=Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button=>['HOME','BACK TO LIST'].includes(button.textContent?.trim()||''));
-    home?.click();
-  };
+  const returnToList=()=>window.dispatchEvent(new CustomEvent('fc-composer-index'));
   useEffect(()=>{const iframe=player.iframeRef.current;const article=iframe?.closest('article');if(!iframe||!article)return;const headings=Array.from(article.querySelectorAll('h2')).filter(h=>Boolean(h.compareDocumentPosition(iframe)&Node.DOCUMENT_POSITION_FOLLOWING));const heading=headings.at(-1);heading?.classList.add('player-work-heading');return()=>heading?.classList.remove('player-work-heading');},[player.iframeRef,title]);
   useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
@@ -136,8 +134,9 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   return (
     <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Back to previous page" title="Back to previous page" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><svg viewBox="0 0 170 42" width="55" height="16" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button>
+      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button>
       <ComposerShareLink/>
+      <PlayerHeading title={title} caption={caption}/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">

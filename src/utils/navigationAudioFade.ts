@@ -15,7 +15,7 @@ function navigationTarget(target:EventTarget|null):HTMLElement|null{
  }
  if(element.getAttribute('aria-haspopup')==='menu')return null;
  if(element.closest('nav,[aria-label="Choose collection"]'))return element;
- if(element.getAttribute('aria-label')==='Back to previous page')return element;
+ if(element.getAttribute('aria-label')==='Composer index')return element;
  if(/^back to (?:list|.*cards)$/i.test(element.textContent?.trim()??''))return element;
  return null;
 }

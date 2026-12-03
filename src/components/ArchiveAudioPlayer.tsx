@@ -1,3 +1,4 @@
+import {PlayerHeading} from './PlayerHeading';
 import React,{useEffect,useRef,useState} from 'react';
 import {Volume2} from 'lucide-react';
 import {pauseOtherAudios} from '../utils/audioFade';
@@ -26,7 +27,8 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  };
  const toggle=()=>{if(audio.current&&!audio.current.paused)audio.current.pause();else start();};
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Back to previous page" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>Array.from(document.querySelectorAll<HTMLButtonElement>('nav button')).find(button=>['HOME','BACK TO LIST'].includes(button.textContent?.trim()??''))?.click()}><svg viewBox="0 0 170 42" width="55" height="16" fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true"><path d="M166 21H4M38 3 4 21l34 18"/></svg><span>COMPOSERS</span></button><ComposerShareLink/></>}
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button><ComposerShareLink/></>}
+  <PlayerHeading title={title} source={src}/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3.5 sm:p-4">
    <div className="font-serif text-lg tracking-wider text-amber-900 mb-2">AUDIO REALISATION ♫</div>
    <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] p-3 text-left font-serif text-lg cursor-pointer" aria-label={`Play or pause ${title}`}>
