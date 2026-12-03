@@ -6,10 +6,20 @@ import {ShowComposerHeading} from './PlayerHeading';
 
 export const InAboutPopup=React.createContext(false);
 
-function withoutLinks(children:React.ReactNode):React.ReactNode {
+const textOf=(node:React.ReactNode):string=>typeof node==='string'||typeof node==='number'?String(node):Array.isArray(node)?node.map(textOf).join(' '):React.isValidElement<{children?:React.ReactNode}>(node)?textOf(node.props.children):'';
+
+function isOverviewHeading(node:React.ReactNode):boolean {
+ return React.isValidElement<{children?:React.ReactNode}>(node)
+  && typeof node.type==='string' && /^h[1-6]$/.test(node.type)
+  && /^(?:work )?overview$/i.test(textOf(node.props.children).trim());
+}
+
+function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNode {
  return React.Children.map(children,child=>{
   if(!React.isValidElement<{children?:React.ReactNode}>(child))return child;
-  const content=withoutLinks(child.props.children);
+  if(moveOverview&&isOverviewHeading(child))return null;
+  const content=withoutLinks(child.props.children,moveOverview);
+  if(moveOverview&&child.type==='div'&&React.Children.toArray(child.props.children).some(isOverviewHeading)&&!React.Children.toArray(content).length)return null;
   if(child.type==='a')return <>{content}</>;
   return child.props.children===undefined?child:React.cloneElement(child,{},content);
  });
@@ -25,7 +35,6 @@ export function splitRecordingReading(children:React.ReactNode){
   works.set(index,work);
   return work;
  };
- const textOf=(node:React.ReactNode):string=>typeof node==='string'||typeof node==='number'?String(node):Array.isArray(node)?node.map(textOf).join(' '):React.isValidElement<{children?:React.ReactNode}>(node)?textOf(node.props.children):'';
   const isReturnToTop=(child:React.ReactNode)=>React.isValidElement<{children?:React.ReactNode}>(child)
    &&child.type==='button'&&/^(?:return|back) to (?:the )?top\b/i.test(textOf(child.props.children).trim());
  const extract=(node:React.ReactNode,index=0):React.ReactNode=>{
@@ -68,6 +77,8 @@ export function splitRecordingReading(children:React.ReactNode){
 }
 
 export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
+ const showOverview=label==='CONTEXT'&&!!movements?.length&&React.Children.toArray(children).length>0
+  && textOf(children).trim()!=='No work notes or reviews are currently available.';
  const [open,setOpen]=useState(false);
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
@@ -111,7 +122,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
       <h2 id={title} className={label==='CONTEXT'?'font-serif text-3xl sm:text-4xl leading-tight text-black':'font-serif text-3xl sm:text-4xl leading-tight text-amber-900'}>{workTitle||label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div className={`recording-reading-content ${label==='CONTEXT'?'px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
+     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
@@ -120,7 +131,8 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
         </li>
        ))}
       </ul>}
-      {label==='CONTEXT'?<InAboutPopup.Provider value>{withoutLinks(children)}</InAboutPopup.Provider>:children}
+      {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work overview</h3>}
+      {label==='CONTEXT'?<InAboutPopup.Provider value>{withoutLinks(children,showOverview)}</InAboutPopup.Provider>:children}
      </div>
     </div>
    </div>,document.body)}
