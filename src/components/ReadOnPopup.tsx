@@ -4,6 +4,17 @@ import {createPortal} from 'react-dom';
 import {X} from 'lucide-react';
 import {ShowComposerHeading} from './PlayerHeading';
 
+export const InAboutPopup=React.createContext(false);
+
+function withoutLinks(children:React.ReactNode):React.ReactNode {
+ return React.Children.map(children,child=>{
+  if(!React.isValidElement<{children?:React.ReactNode}>(child))return child;
+  const content=withoutLinks(child.props.children);
+  if(child.type==='a')return <>{content}</>;
+  return child.props.children===undefined?child:React.cloneElement(child,{},content);
+ });
+}
+
 type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];movements?:readonly (string|null)[]};
 
 export function splitRecordingReading(children:React.ReactNode){
@@ -97,7 +108,7 @@ export function ReadingButton({label,children,movements}:{label:'ABOUT'|'Biograp
         </li>
        ))}
       </ul>}
-      {children}
+      {label==='ABOUT'?<InAboutPopup.Provider value>{withoutLinks(children)}</InAboutPopup.Provider>:children}
      </div>
     </div>
    </div>,document.body)}
