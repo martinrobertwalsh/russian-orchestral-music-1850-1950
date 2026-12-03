@@ -27,7 +27,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  };
  const toggle=()=>{if(audio.current&&!audio.current.paused)audio.current.pause();else start();};
  return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
-  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button><ComposerShareLink/></>}
+  {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src}/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
    <div className="font-serif text-base leading-5 tracking-wider text-amber-900 mb-1">AUDIO REALISATION ♫</div>

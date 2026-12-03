@@ -263,6 +263,7 @@ button.player-composer-return[aria-label='Composer index']{width:auto;min-height
 button.player-composer-return[aria-label='Composer index']:hover{background:#e9dcc1;color:#51402d}
 button.player-composer-return[aria-label='Composer index']:focus-visible{outline:2px solid #aa853c;outline-offset:3px}
 .composer-index-symbol{font-family:'Segoe UI Symbol','Noto Music',serif;font-size:16px;white-space:nowrap}
+.composer-index-arrow{font-family:Arial,sans-serif;font-size:24px;font-weight:800;line-height:1;-webkit-text-stroke:.35px currentColor;vertical-align:middle}
 
 /* Composer and work details beneath the composer-index button. */
 .player-details{clear:both;margin:8px 0 16px;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;color:#1c1917}

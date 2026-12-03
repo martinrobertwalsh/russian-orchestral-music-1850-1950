@@ -134,7 +134,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   return (
     <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><span aria-hidden="true" className="composer-index-symbol">𝄞 ←</span><span>Composer index</span></button>
+      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button>
       <ComposerShareLink/>
       <PlayerHeading title={title} caption={caption}/>
       <AudioLoadingLabel player={player}/>
