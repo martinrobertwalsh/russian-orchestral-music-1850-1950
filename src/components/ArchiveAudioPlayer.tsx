@@ -1,6 +1,5 @@
 import {PlayerHeading} from './PlayerHeading';
 import React,{useEffect,useRef,useState} from 'react';
-import {Volume2} from 'lucide-react';
 import {pauseOtherAudios} from '../utils/audioFade';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
@@ -26,7 +25,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   element.play().catch(()=>{setLoading(false);setError('Playback could not start. Please try again.');});
  };
  const toggle=()=>{if(audio.current&&!audio.current.paused)audio.current.pause();else start();};
- return <div ref={root} id={id} className={`archive-audio-player w-full max-w-md text-left ${className}`}>
+ return <div ref={root} id={id} className={`archive-audio-player ${sample ? '' : 'full-work-audio-player'} w-full max-w-md text-left ${className}`}>
   {showBack&&<><button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center gap-3 font-serif text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button><ComposerShareLink/></>}
   <PlayerHeading title={title} source={src}/>
   <div onClick={event=>{
@@ -34,13 +33,10 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
           toggle();
         }
       }} className="cursor-pointer rounded-lg border border-[#b08a36] bg-white p-3">
-   <div className="font-serif text-base leading-5 tracking-wider text-amber-900 mb-1">AUDIO REALISATION ♫</div>
-   <button type="button" onClick={toggle} className="w-full flex items-center justify-between gap-3 rounded border border-stone-300 bg-[#FAF8F5] px-2 py-1 text-left font-serif text-lg leading-6 cursor-pointer" aria-label={`Play or pause ${title}`}>
-    <span>{title}</span><span className="flex items-center gap-2 shrink-0"><span role="status" className="text-xs text-amber-900">{loading?'LOADING…':''}</span><Volume2 size={18}/></span>
-   </button>
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px] mt-1.5" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={title} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   {!sample && loading && <p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {sample&&<p className="mt-2 font-serif text-sm tracking-wider text-amber-900">SAMPLE ONLY</p>}
-   {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={toggle} className="underline cursor-pointer">Retry</button></p>}
+   {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
   {movements.length>0&&<div className="mt-4 flex flex-wrap gap-2">{movements.map(movement=><button key={movement.label} type="button" className="border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={()=>{if(audio.current){audio.current.currentTime=movement.time;start();}}}>{movement.label}</button>)}</div>}
  </div>;
