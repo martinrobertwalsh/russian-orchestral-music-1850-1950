@@ -90,7 +90,12 @@ export function ReadingButton({label,children,movements}:{label:'ABOUT'|'Biograp
      </div>
      <div className={`recording-reading-content ${label==='ABOUT'?'px-4 pt-2 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-stone-900">
-       {movements.map((movement,index)=><li key={index}>{index+1}{['st','nd','rd'][index]??'th'} mov{movement&&' - '+movement}</li>)}
+       {movements.map((movement,index)=>(
+        <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
+         <span>{index+1}{['st','nd','rd'][index]??'th'} mov{movement&&' -'}</span>
+         {movement&&<span>{movement}</span>}
+        </li>
+       ))}
       </ul>}
       {children}
      </div>
