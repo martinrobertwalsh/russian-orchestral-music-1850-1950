@@ -1,7 +1,7 @@
-import type {YouTubeWorkPlayerController} from './youtubePlayer';
+import type {NavigationAudioPlayer} from './fadeOutBeforeReturn';
 import {fadeOutBeforeReturn} from './fadeOutBeforeReturn';
 
-const players=new Map<symbol,()=>YouTubeWorkPlayerController>();
+const players=new Map<symbol,()=>NavigationAudioPlayer>();
 let replaying=false,pending=false;let cancellations:Array<()=>void>=[];
 function navigationTarget(target:EventTarget|null):HTMLElement|null{
  if(!(target instanceof Element))return null;
@@ -34,7 +34,7 @@ function onNavigation(event:MouseEvent){
  };
  cancellations=active.map(player=>fadeOutBeforeReturn(player,finished));
 }
-export function registerNavigationPlayer(getPlayer:()=>YouTubeWorkPlayerController){
+export function registerNavigationPlayer(getPlayer:()=>NavigationAudioPlayer){
  const key=Symbol();if(!players.size)document.addEventListener('click',onNavigation,true);
  players.set(key,getPlayer);
  return()=>{players.delete(key);if(!players.size){document.removeEventListener('click',onNavigation,true);cancellations.forEach(cancel=>cancel());cancellations=[];pending=false;}};

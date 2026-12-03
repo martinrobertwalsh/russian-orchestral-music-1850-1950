@@ -1,6 +1,7 @@
 import type {YouTubeWorkPlayerController} from './youtubePlayer';
 /** Leave only after a 1.5-second audible fade; cancel cleanly on unmount. */
-export function fadeOutBeforeReturn(player:YouTubeWorkPlayerController,leave:()=>void):()=>void{
+export type NavigationAudioPlayer=Pick<YouTubeWorkPlayerController,'isPlaying'|'isBuffering'|'isMuted'|'volume'|'pause'|'setUserVolume'>;
+export function fadeOutBeforeReturn(player:NavigationAudioPlayer,leave:()=>void):()=>void{
  if(!player.isPlaying||player.isMuted){player.pause();leave();return()=>{};}
  const originalVolume=player.volume;const started=performance.now();let finished=false;
  const timer=window.setInterval(()=>{
