@@ -4,11 +4,13 @@ import {createPortal} from 'react-dom';
 import {X} from 'lucide-react';
 import {ShowComposerHeading} from './PlayerHeading';
 
+type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];movements?:readonly (string|null)[]};
+
 export function splitRecordingReading(children:React.ReactNode){
- const works=new Map<number,{notes:React.ReactNode[];snippets:React.ReactNode[]}>();
+ const works=new Map<number,WorkReading>();
  const overlays:React.ReactNode[]=[];
  const workAt=(index:number)=>{
-  const work=works.get(index)??{notes:[],snippets:[]};
+  const work:WorkReading=works.get(index)??{notes:[],snippets:[]};
   works.set(index,work);
   return work;
  };
@@ -28,11 +30,13 @@ export function splitRecordingReading(children:React.ReactNode){
    overlays.push(React.cloneElement(node,{key:'modal-'+overlays.length}));
    return null;
   }
-  const content=props.children===undefined?node:React.cloneElement(node,{},React.Children.map(props.children,child=>extract(child,recording)));
+  const content=props.children===undefined?(props['data-work-movements']?null:node):React.cloneElement(node,{'data-work-movements':undefined},React.Children.map(props.children,child=>extract(child,recording)));
   if(!recordings.length)return content;
   recordings.forEach(recording=>{
-   const notes=workAt(recording).notes;
-   notes.push(<React.Fragment key={notes.length}>{content}</React.Fragment>);
+   const work=workAt(recording);
+   if(props['data-work-movements'])work.movements=props['data-work-movements'];
+   const {notes}=work;
+   if(content!==null)notes.push(<React.Fragment key={notes.length}>{content}</React.Fragment>);
   });
   return null;
  };
@@ -40,11 +44,21 @@ export function splitRecordingReading(children:React.ReactNode){
  return {biography,works,overlays};
 }
 
-export function ReadingButton({label,children}:{label:'ABOUT'|'Biography';children:React.ReactNode}){
+export function ReadingButton({label,children,movements}:{label:'ABOUT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
  const [open,setOpen]=useState(false);
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  const title=useId();
+ const [workTitle,setWorkTitle]=useState('');
+ const show=()=>{
+  const button=trigger.current;
+  if(label==='ABOUT'&&button){
+   const headings=Array.from(button.closest('article')?.querySelectorAll('.player-work-title')??[]);
+   const work=headings.reverse().find(heading=>Boolean(heading.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING));
+   setWorkTitle(work?.textContent?.trim()??'');
+  }
+  setOpen(true);
+ };
  const close=()=>{setOpen(false);if(label==='Biography')returnToPlayerArrow(trigger.current);};
  useEffect(()=>{
   if(!open)return;
@@ -66,24 +80,29 @@ export function ReadingButton({label,children}:{label:'ABOUT'|'Biography';childr
   return()=>{document.body.style.overflow=previous;window.removeEventListener('keydown',onKey);trigger.current?.focus({preventScroll:true});};
  },[open]);
  return <>
-  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)} className={label==='ABOUT'?'recording-about-button':'mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer'}>{label}</button>
+  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={show} className={label==='ABOUT'?'recording-about-button':'mt-5 inline-block font-serif text-3xl sm:text-4xl text-black underline underline-offset-8 hover:text-black cursor-pointer'}>{label}</button>
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 p-4 bg-[#FAF8F5] border-b border-stone-200">
-      <h2 id={title} className="font-serif text-2xl text-amber-900">{label}</h2>
+      <h2 id={title} className="font-serif text-2xl text-amber-900">{workTitle||label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div className="recording-reading-content p-4 sm:p-6">{children}</div>
+     <div className="recording-reading-content p-4 sm:p-6">
+      {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-stone-900">
+       {movements.map((movement,index)=><li key={index}>{index+1}{['st','nd','rd'][index]??'th'} mov{movement&&' - '+movement}</li>)}
+      </ul>}
+      {children}
+     </div>
     </div>
    </div>,document.body)}
  </>;
 }
 
-export function RecordingLinks({work}:{work?:{notes:React.ReactNode[];snippets:React.ReactNode[]}}){
+export function RecordingLinks({work}:{work?:WorkReading}){
  return <div className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
-  <ReadingButton label="ABOUT">{work?.notes.length?work.notes:<p className="font-serif text-lg">No work notes or reviews are available.</p>}</ReadingButton>
+  <ReadingButton label="ABOUT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are available.</p>}</ReadingButton>
  </div>;
 }
 
