@@ -2,6 +2,7 @@ import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {X} from 'lucide-react';
+import {ShowComposerHeading} from './PlayerHeading';
 
 export function splitRecordingReading(children:React.ReactNode){
  const works=new Map<number,{notes:React.ReactNode[];snippets:React.ReactNode[]}>();
@@ -89,7 +90,7 @@ export function RecordingLinks({work}:{work?:{notes:React.ReactNode[];snippets:R
 export function ReadOnPopup({children,recordings}:{id:string;children:React.ReactNode;recordings?:React.ReactNode[]}){
  const {biography,works,overlays}=splitRecordingReading(children);
  return <>
-  {recordings?recordings.map((player,index)=><React.Fragment key={index}>{player}<RecordingLinks work={works.get(index)}/></React.Fragment>):<RecordingLinks work={works.get(0)}/>}
+  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)}/>}
   <ReadingButton label="Biography">{biography}</ReadingButton>
   {overlays}
  </>;

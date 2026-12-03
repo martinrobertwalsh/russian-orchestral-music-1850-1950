@@ -1,4 +1,4 @@
-import React,{useLayoutEffect,useRef,useState} from 'react';
+import React,{createContext,useContext,useLayoutEffect,useRef,useState} from 'react';
 import catalog from '../data/shareCatalog.json';
 
 function textOf(node:React.ReactNode):string {
@@ -11,8 +11,11 @@ const withoutOpus=(value:string)=>value.replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s
 const dateIn=(value:string)=>withoutOpus(value).match(/\(([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*)\)/i)?.[1]?.trim()??'';
 const withoutDate=(value:string)=>withoutOpus(value).replace(/\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)/gi,'').replace(/\s*[–—-]\s*$/,'').trim();
 
+export const ShowComposerHeading=createContext(true);
+
 /** Keep recording headings visible even when the biography popup is closed. */
 export function PlayerHeading({title,caption,source=''}:{title:string;caption?:React.ReactNode;source?:string}) {
+  const showComposer=useContext(ShowComposerHeading);
   const root=useRef<HTMLDivElement>(null);
   const [details,setDetails]=useState({name:'',dates:'',work:withoutDate(title),date:dateIn(title)});
   const captionText=textOf(caption);
@@ -40,7 +43,7 @@ export function PlayerHeading({title,caption,source=''}:{title:string;caption?:R
     setDetails({name:composer,dates:dates||item?.dates||'',work,date:dateIn(title)||dateIn(captionText)||dateIn(segment??'')||dateIn(preceding)});
   },[title,captionText,source]);
   return <div ref={root} className="player-details" aria-label="Recording details">
-    {(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
+    {showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
     <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
   </div>;
 }

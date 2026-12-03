@@ -1,4 +1,5 @@
 import React from 'react';
+import {ShowComposerHeading} from './PlayerHeading';
 import {FramedYouTubePlayer} from './FramedYouTubePlayer';
 import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import {ReadingButton,RecordingLinks,splitRecordingReading} from './ReadOnPopup';
@@ -38,7 +39,8 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
    if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)}/>);
    recording=players.get(index);
   }
-  recordingTop.push(node);
+  const playerIndex=players.get(index);
+  recordingTop.push(playerIndex===undefined?node:<ShowComposerHeading.Provider key={playerIndex} value={playerIndex===0}>{node}</ShowComposerHeading.Provider>);
  });
  if(recording!==undefined)recordingTop.push(<RecordingLinks key={'links-'+recording} work={works.get(recording)}/>);
  return React.cloneElement(article,{},<div className="max-w-4xl mx-auto">{heading&&<header>{heading}</header>}<div className="w-full space-y-6 text-left">{recordingTop}</div><ReadingButton label="Biography">{heading}{biography}</ReadingButton>{overlays}</div>);
