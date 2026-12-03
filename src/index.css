@@ -283,19 +283,16 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .recording-reading-content>[data-work-about]:first-child{margin-top:0;padding-top:0;border-top:0}
 
 
-/* Hide internal horizontal separators in dialogs and backdrop popups. */
-:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) hr {
-  display: none;
+/* Keep the popup frame and control outlines while suppressing content rules. */
+:is(dialog, [role="dialog"], [role="menu"], .fixed.inset-0.items-center.justify-center) :is(hr, [role="separator"]) {
+  display: none !important;
 }
 
-:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.border-t, .border-t-2, .border-y, .border-y-2) {
-  border-top-width: 0;
+:is(dialog, [role="dialog"], [role="menu"], .fixed.inset-0.items-center.justify-center) :is(.border-t, .border-t-2, .border-b, .border-b-2, .border-y, .border-y-2),
+:is(dialog, [role="dialog"], [role="menu"], .fixed.inset-0.items-center.justify-center) :is(.divide-y, .divide-y-2) > * {
+  border-block-width: 0 !important;
 }
 
-:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.border-b, .border-b-2, .border-y, .border-y-2) {
-  border-bottom-width: 0;
-}
-
-:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.divide-y, .divide-y-2) > * {
-  border-block-width: 0;
+:is(dialog, [role="dialog"], [role="menu"], .fixed.inset-0.items-center.justify-center > *) :is(article, section, main, div, header, footer, h1, h2, h3, h4, h5, h6, p, blockquote, ul, ol, li, table, thead, tbody, tr):not([role="dialog"], [role="menu"], [role="button"], [role="tab"]) {
+  border-block-width: 0 !important;
 }
