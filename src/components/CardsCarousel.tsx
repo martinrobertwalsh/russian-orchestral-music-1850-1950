@@ -44,6 +44,14 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
 }) => {
   const selectCard=(id:string)=>{try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
   useSharedComposer(cards,selectCard);
+
+  const openComposer = (id: string) => {
+    selectCard(id);
+    const compactLandscape = window.matchMedia('(orientation: landscape) and (min-width: 768px) and (max-width: 1366px) and (max-height: 640px)').matches;
+    window.scrollTo(compactLandscape
+      ? { top: 0, behavior: 'instant' }
+      : { top: 380, behavior: 'smooth' });
+  };
   const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
   useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -264,8 +272,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     ? undefined
                     : () => {
                         if (!hasDraggedRef.current) {
-                          selectCard(article.id);
-                          window.scrollTo({ top: 380, behavior: 'smooth' });
+                          openComposer(article.id);
                         }
                       }
                 }
@@ -409,8 +416,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                       onClick={() => {
                         setIsAlphaModalOpen(false);
                         if (onSelectCard) {
-                          selectCard(card.id);
-                          window.scrollTo({ top: 380, behavior: 'smooth' });
+                          openComposer(card.id);
                         } else {
                           const idx = cards.findIndex((c) => c.id === card.id);
                           if (idx !== -1) scrollToIndex(idx);
