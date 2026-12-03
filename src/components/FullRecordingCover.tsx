@@ -39,12 +39,11 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
    paragraph.querySelectorAll('a').forEach(link=>{if(link.querySelector('.audio-work-reference')){const span=document.createElement('span');span.append(...Array.from(link.childNodes));link.replaceWith(span);}});
   });
  },[plainWork]);
- return <div ref={root} className="relative w-full h-full flex flex-col items-center justify-center px-[6%] text-center overflow-hidden" style={{containerType:'inline-size',paddingBottom:sample?'22px':undefined,fontFamily:"'Cormorant Garamond', Georgia, serif",backgroundColor:'#ffffff',color:'#b08a36'}}>
+ return <div ref={root} className="relative w-full h-full flex flex-col items-center justify-center px-[6%] text-center overflow-hidden" style={{containerType:'inline-size',fontFamily:"'Cormorant Garamond', Georgia, serif",backgroundColor:'#ffffff',color:'#b08a36'}}>
   <div className="relative w-full flex flex-col items-center justify-center">
    <div style={{fontSize:plainWork.length>45?'min(8.25cqw, 24px)':'min(11.5cqw, 32px)',lineHeight:1.15}}>{plainWork}</div>
    {cover.workDate&&<div style={{fontSize:'min(5.75cqw, 16px)',lineHeight:1.1,marginTop:'2px'}}>{cover.workDate}</div>}
    <div style={{fontSize:(cover.composerName?.length??0)>26?'min(6.75cqw, 18px)':'min(7.75cqw, 20px)',lineHeight:1.12,marginTop:'4px'}}>{cover.composerName}</div>
   </div>
-  {sample&&<div className="absolute bottom-[3%] left-[8%] w-[84%]" style={{fontSize:'min(5.5cqw, 14px)',fontWeight:700,letterSpacing:'0.06em'}}>SAMPLE ONLY</div>}
  </div>;
 }
