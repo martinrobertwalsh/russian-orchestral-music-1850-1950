@@ -28,6 +28,8 @@ function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNo
  });
 }
 
+export const noWorkNotesMessage='No work notes or reviews are currently available.';
+
 type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];movements?:readonly (string|null)[]};
 
 export function splitRecordingReading(children:React.ReactNode){
@@ -81,7 +83,7 @@ export function splitRecordingReading(children:React.ReactNode){
 
 export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
  const showOverview=label==='CONTEXT'&&!!movements?.length&&React.Children.toArray(children).length>0
-  && textOf(children).trim()!=='No work notes or reviews are currently available.';
+  && textOf(children).trim()!==noWorkNotesMessage;
  const [open,setOpen]=useState(false);
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
@@ -132,10 +134,14 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
  </>;
 }
 
-export function RecordingLinks({work,biography}:{work?:WorkReading;biography?:React.ReactNode}){
+export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;biography?:React.ReactNode;sample?:boolean}){
+ const hasNotes=sample
+  ?React.Children.toArray(withoutLinks(work?.notes)).length>0&&textOf(work?.notes).trim()!==noWorkNotesMessage
+  :!!work?.notes.length;
+ const movements=sample&&!hasNotes?undefined:work?.movements;
  return <div className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
-  <ReadingButton label="CONTEXT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are currently available.</p>}</ReadingButton>
+  <ReadingButton label="CONTEXT" movements={movements}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
   {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
  </div>;
 }
