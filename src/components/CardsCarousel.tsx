@@ -249,7 +249,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
           onDragStart={(e) => e.preventDefault()}
-          className={`flex gap-6 overflow-x-auto pb-6 pt-2 px-1 scrollbar-none select-none touch-pan-x ${
+          className={`composer-card-track flex gap-6 overflow-x-auto pb-6 pt-2 px-1 scrollbar-none select-none touch-pan-x ${
             isMouseDown ? 'cursor-grabbing scroll-auto' : 'cursor-grab scroll-smooth snap-x snap-mandatory'
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -280,10 +280,10 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 }`}
               >
                 {/* Portrait Container - cleanly proportioned photo, left-justified */}
-                <div className="p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
+                <div className="composer-card-media p-5 bg-stone-100/70 border-b border-stone-200/80 flex items-center justify-start">
                   {/* Photo */}
                   <div
-                    className={`w-40 sm:w-44 ${
+                    className={`composer-card-portrait w-40 sm:w-44 ${
                       onSelectCard ? 'group-hover:border-amber-800 group/portrait' : ''
                     } aspect-3/4 overflow-hidden rounded border border-stone-300 bg-white shadow-[0_12px_22px_-2px_rgba(28,25,23,0.62),0_6px_12px_-1px_rgba(28,25,23,0.42)] shrink-0 transition-all duration-200`}
                     title={onSelectCard ? `Open article on ${article.name}` : undefined}
@@ -317,7 +317,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                 </div>
 
                 {/* Content body */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="composer-card-body p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Name title with dates below */}
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 transition-colors group-hover:text-amber-900 leading-snug">
@@ -328,7 +328,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     </p>
 
                     {/* Notable Work highlight */}
-                    <div className="mt-4 pt-3 border-t border-stone-100 text-xs">
+                    <div className="composer-card-work mt-4 pt-3 border-t border-stone-100 text-xs">
                       <div className="font-serif font-semibold text-stone-800 text-base sm:text-lg leading-snug">
                         {article.notableWork.split(/\s*·\s*|\n/).map((work, index) => <span key={index} className="block">{work}</span>)}
                       </div>
