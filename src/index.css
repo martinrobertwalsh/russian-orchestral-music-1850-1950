@@ -281,3 +281,21 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .recording-snippet-control>button>svg{width:12px;height:12px}
 .recording-snippet-control>button:hover,.recording-reading-button:hover{background:#fffbeb;border-color:#a68a56}
 .recording-reading-content>[data-work-about]:first-child{margin-top:0;padding-top:0;border-top:0}
+
+
+/* Hide internal horizontal separators in dialogs and backdrop popups. */
+:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) hr {
+  display: none;
+}
+
+:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.border-t, .border-t-2, .border-y, .border-y-2) {
+  border-top-width: 0;
+}
+
+:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.border-b, .border-b-2, .border-y, .border-y-2) {
+  border-bottom-width: 0;
+}
+
+:is(dialog, [role="dialog"], .fixed.inset-0.items-center.justify-center) :is(.divide-y, .divide-y-2) > * {
+  border-block-width: 0;
+}
