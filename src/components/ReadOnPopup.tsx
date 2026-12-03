@@ -130,7 +130,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
 export function RecordingLinks({work,biography}:{work?:WorkReading;biography?:React.ReactNode}){
  return <div className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
-  <ReadingButton label="CONTEXT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are available.</p>}</ReadingButton>
+  <ReadingButton label="CONTEXT" movements={work?.movements}>{work?.notes.length?work.notes:!work?.movements?.length&&<p className="font-serif text-lg">No work notes or reviews are currently available.</p>}</ReadingButton>
   {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
  </div>;
 }
