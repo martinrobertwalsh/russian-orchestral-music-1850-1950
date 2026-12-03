@@ -26,9 +26,21 @@ export function splitRecordingReading(children:React.ReactNode){
   return work;
  };
  const textOf=(node:React.ReactNode):string=>typeof node==='string'||typeof node==='number'?String(node):Array.isArray(node)?node.map(textOf).join(' '):React.isValidElement<{children?:React.ReactNode}>(node)?textOf(node.props.children):'';
+  const isReturnToTop=(child:React.ReactNode)=>React.isValidElement<{children?:React.ReactNode}>(child)
+   &&child.type==='button'&&/^(?:return|back) to (?:the )?top\b/i.test(textOf(child.props.children).trim());
  const extract=(node:React.ReactNode,index=0):React.ReactNode=>{
   if(!React.isValidElement<Record<string,any>>(node))return node;
+  if(isReturnToTop(node))return null;
   const props=node.props;
+  if(node.type==='div'||node.type==='footer'){
+   const children=React.Children.toArray(props.children);
+   const remaining=children.filter(child=>!isReturnToTop(child));
+   if(remaining.length!==children.length){
+    if(!remaining.some(child=>typeof child!=='string'||child.trim()))return null;
+    const className=props.className?.replace(/\bborder-t\b/g,'').trim();
+    return extract(React.cloneElement(node,{className},remaining),index);
+   }
+  }
   const target=props['data-work-about'] as number | number[] | undefined;
   const recordings=target===undefined?[]:Array.isArray(target)?target:[target];
   const recording=recordings[0]??index;
