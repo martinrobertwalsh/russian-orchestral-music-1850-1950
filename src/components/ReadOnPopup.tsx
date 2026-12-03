@@ -26,6 +26,33 @@ function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNo
  });
 }
 
+function biographyInline(children:React.ReactNode):React.ReactNode {
+ return React.Children.map(children,child=>{
+  if(typeof child==='string'||typeof child==='number')return child;
+  if(!React.isValidElement<{children?:React.ReactNode;href?:string;target?:string;rel?:string}>(child))return null;
+  const content=biographyInline(child.props.children);
+  if(child.type==='a'&&child.props.href&&React.Children.toArray(content).length){
+   return <a href={child.props.href} target={child.props.target} rel={child.props.rel} className="text-amber-900 underline">{content}</a>;
+  }
+  if(typeof child.type==='string'&&/^(?:em|strong|i|b|cite|q|sup|sub)$/.test(child.type)){
+   return React.createElement(child.type,null,content);
+  }
+  return child.type==='br'?' ':content;
+ });
+}
+
+function biographyParagraphs(children:React.ReactNode):React.ReactNode {
+ return React.Children.map(children,child=>{
+  if(!React.isValidElement<{children?:React.ReactNode}>(child))return null;
+  if(child.type==='p'||child.type==='a'){
+   const content=biographyInline(child.type==='p'?child.props.children:child);
+   return React.Children.toArray(content).length?<p>{content}</p>:null;
+  }
+  if(typeof child.type==='string'&&/^(?:h[1-6]|header|figure|button|nav|form|footer|dialog)$/.test(child.type))return null;
+  return biographyParagraphs(child.props.children);
+ });
+}
+
 type WorkReading={notes:React.ReactNode[];snippets:React.ReactNode[];movements?:readonly (string|null)[]};
 
 export function splitRecordingReading(children:React.ReactNode){
@@ -109,11 +136,11 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
-     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'border-b border-stone-200 p-4'}`}>
+     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'px-4 pt-4 sm:px-6'}`}>
       <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
+     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'space-y-4 px-4 pb-6 pt-[2lh] font-serif text-lg leading-relaxed text-stone-900 sm:px-6'}`}>
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
@@ -123,7 +150,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
        ))}
       </ul>}
       {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work overview</h3>}
-      {label==='CONTEXT'?<InAboutPopup.Provider value>{withoutLinks(children,showOverview)}</InAboutPopup.Provider>:children}
+      {label==='CONTEXT'?<InAboutPopup.Provider value>{withoutLinks(children,showOverview)}</InAboutPopup.Provider>:biographyParagraphs(children)}
      </div>
     </div>
    </div>,document.body)}
