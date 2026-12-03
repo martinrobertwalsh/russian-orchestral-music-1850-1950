@@ -365,3 +365,79 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     --composer-card-width: calc((100% - 2rem) / 3);
   }
 }
+
+
+/* Keep a recording and its actions in view on short landscape tablets. */
+@media (orientation: landscape) and (min-width: 768px) and (max-width: 1366px) and (max-height: 640px) {
+  #root:has([aria-label="Music collection"] article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) #site-hero {
+    height: 3.875rem;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  #root:has([aria-label="Music collection"] article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) #site-hero h1 {
+    font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+  }
+
+  #root:has([aria-label="Music collection"] article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) #site-hero p {
+    font-size: 1rem;
+  }
+
+  #root:has([aria-label="Music collection"] article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) nav:has(> .country-action-bar) {
+    padding-block: .25rem;
+  }
+
+  [aria-label="Music collection"]:has(article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) {
+    margin-block: .625rem;
+    padding: .75rem;
+  }
+
+  [aria-label="Music collection"]:has(article :is(.archive-audio-player, .full-recording-player, .sample-recording-player)) > :first-child {
+    margin-bottom: .375rem;
+    padding-bottom: .375rem;
+  }
+
+  [aria-label="Music collection"] article:has(:is(.archive-audio-player, .full-recording-player, .sample-recording-player)) {
+    padding-bottom: .75rem;
+  }
+
+  [aria-label="Music collection"] :is(.archive-audio-player, .full-recording-player, .sample-recording-player) {
+    max-width: 34rem;
+  }
+
+  [aria-label="Music collection"] button.player-composer-return[aria-label="Composer index"] {
+    min-height: 2.25rem;
+    height: 2.25rem !important;
+    margin-bottom: .25rem !important;
+    padding-block: 0 !important;
+  }
+
+  [aria-label="Music collection"] .player-details {
+    margin-block: .25rem .5rem;
+  }
+
+  [aria-label="Music collection"] .player-composer-name {
+    font-size: 2rem;
+  }
+
+  [aria-label="Music collection"] .player-composer-dates {
+    font-size: .9375rem;
+  }
+
+  [aria-label="Music collection"] .player-work-title {
+    margin-top: .25rem;
+    font-size: 1.5rem;
+  }
+
+  [aria-label="Music collection"] .recording-video-viewport {
+    height: clamp(4.5rem, 16svh, 7.5rem);
+  }
+
+  [aria-label="Music collection"] .recording-score-snippets {
+    margin-top: .5rem !important;
+  }
+
+  [aria-label="Music collection"] article .space-y-6:has(> .recording-score-snippets) > :not(:last-child) {
+    margin-block-end: .5rem;
+  }
+}

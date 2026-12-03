@@ -145,7 +145,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
         }
       }} className="cursor-pointer bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
         {/* Recording cover and video viewport */}
-        <div className={`relative w-full h-[120px] overflow-hidden rounded bg-stone-950 select-none`}>
+        <div className={`recording-video-viewport relative w-full h-[120px] overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
             ref={player.iframeRef}
             id={iframeId}
