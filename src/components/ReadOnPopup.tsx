@@ -17,6 +17,7 @@ function isOverviewHeading(node:React.ReactNode):boolean {
 function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNode {
  return React.Children.map(children,child=>{
   if(!React.isValidElement<{children?:React.ReactNode}>(child))return child;
+  if(child.type==='hr')return null;
   if(moveOverview&&isOverviewHeading(child))return null;
   const content=withoutLinks(child.props.children,moveOverview);
   if(moveOverview&&child.type==='div'&&React.Children.toArray(child.props.children).some(isOverviewHeading)&&!React.Children.toArray(content).length)return null;
@@ -83,16 +84,6 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  const title=useId();
- const [workTitle,setWorkTitle]=useState('');
- const show=()=>{
-  const button=trigger.current;
-  if(label==='CONTEXT'&&button){
-   const headings=Array.from(button.closest('article')?.querySelectorAll('.player-work-title')??[]);
-   const work=headings.reverse().find(heading=>Boolean(heading.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING));
-   setWorkTitle(work?.textContent?.trim()??'');
-  }
-  setOpen(true);
- };
  const close=()=>{setOpen(false);if(label==='Biography')returnToPlayerArrow(trigger.current);};
  useEffect(()=>{
   if(!open)return;
@@ -114,15 +105,15 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
   return()=>{document.body.style.overflow=previous;window.removeEventListener('keydown',onKey);trigger.current?.focus({preventScroll:true});};
  },[open]);
  return <>
-  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={show} className="recording-reading-button">{label.toUpperCase()}</button>
+  <button ref={trigger} type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)} className="recording-reading-button">{label.toUpperCase()}</button>
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
-     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] border-b border-stone-200 ${label==='CONTEXT'?'px-4 pt-4 pb-4 sm:px-6':'p-4'}`}>
-      <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{workTitle||label}</h2>
+     <div className={`sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#FAF8F5] ${label==='CONTEXT'?'border-0 px-4 pt-4 pb-4 sm:px-6':'border-b border-stone-200 p-4'}`}>
+      <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
+     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
