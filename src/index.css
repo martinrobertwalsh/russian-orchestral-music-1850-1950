@@ -267,9 +267,18 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Composer and work details beneath the composer-index button. */
 .player-details{clear:both;margin:8px 0 16px;text-align:left;font-family:'Cormorant Garamond',Georgia,serif;color:#1c1917}
 .player-composer-name{font-size:44px;font-weight:400;line-height:1.15}
-.player-composer-dates{margin-top:3px;font-size:16px;line-height:1.3;color:#66594a}
+.player-composer-dates{font-size:20px;line-height:1.3;color:#66594a;white-space:nowrap}
 .player-work-title{margin-top:10px;font-size:24px;color:#b08a36;font-weight:400;line-height:1.2}
 @media(max-width:480px){.player-composer-name{font-size:36px}.player-work-title{font-size:22px}}
 
 /* Three destinations remain in the country navigation. */
 .country-action-bar{max-width:24rem!important}
+
+.recording-score-snippets{display:flex;flex-wrap:wrap;align-items:start;gap:.6rem}
+.recording-snippet-control{display:contents}
+.recording-snippet-control>button,.recording-about-button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:28px;padding:5px 12px;border:1px solid #d6d3d1;border-radius:5px;background:#fff;color:#78350f;font:600 12px/1.25 Arial,sans-serif;letter-spacing:.03em;cursor:pointer;box-shadow:none}
+.recording-snippet-control>button>svg{width:12px;height:12px}
+.recording-snippet-control>button:hover,.recording-about-button:hover{background:#fffbeb;border-color:#a68a56}
+.recording-score-snippets:has(.recording-snippet-control){display:grid;grid-template-columns:repeat(2,1fr);width:max-content;max-width:100%}
+.recording-score-snippets:has(.recording-snippet-control)>button{min-width:100%}
+.recording-reading-content>[data-work-about]:first-child{margin-top:0;padding-top:0;border-top:0}

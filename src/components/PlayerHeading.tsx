@@ -40,8 +40,7 @@ export function PlayerHeading({title,caption,source=''}:{title:string;caption?:R
     setDetails({name:composer,dates:dates||item?.dates||'',work,date:dateIn(title)||dateIn(captionText)||dateIn(segment??'')||dateIn(preceding)});
   },[title,captionText,source]);
   return <div ref={root} className="player-details" aria-label="Recording details">
-    {details.name&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}</div>}
-    {details.dates&&<div className="player-composer-dates">{details.dates}</div>}
+    {(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
     <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
   </div>;
 }

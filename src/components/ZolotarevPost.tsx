@@ -11,8 +11,9 @@ export function ZolotarevPost({onBack}:{onBack:()=>void}) {
       <ReadOnPopup id="zolotarev">
         <h1 className="font-serif text-3xl mb-4">Vasily Zolotarev (1872–1964)</h1>
         <div className="font-serif text-lg sm:text-xl leading-relaxed">
-          <p>Vasily Zolotarev (1872–1964) was a Russian composer and teacher. Listen to a complete audio realisation of <strong className="audio-work-reference">Ouverture Fantasie</strong> (1907).</p>
+          <p>Vasily Zolotarev (1872–1964) was a Russian composer and teacher.</p>
         </div>
+        <p data-work-about={0} className="font-serif text-lg sm:text-xl">Listen to a complete audio realisation of <strong className="audio-work-reference">Ouverture Fantasie</strong> (1907).</p>
       </ReadOnPopup>
     </div>
   </article>;
