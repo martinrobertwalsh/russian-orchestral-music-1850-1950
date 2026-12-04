@@ -472,3 +472,36 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   clear: none;
   margin-top: 2px;
 }
+
+/* Keep recording pages close to the top without changing the composer index. */
+#root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero {
+  min-height: 0;
+  height: clamp(3.75rem, 7vw, 4.5rem);
+  aspect-ratio: auto;
+}
+#root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero h1 {
+  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+}
+#root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero p {
+  font-size: 1rem;
+}
+#root:has([aria-label="Music collection"] .archive-audio-work-first) nav:has(> .country-action-bar) {
+  padding-block: .25rem;
+}
+[aria-label="Music collection"]:has(.archive-audio-work-first) {
+  margin-top: .5rem;
+  padding-top: .625rem;
+}
+[aria-label="Music collection"]:has(.archive-audio-work-first) > :first-child {
+  margin-bottom: .375rem;
+  padding-bottom: .375rem;
+}
+[aria-label="Music collection"]:has(.archive-audio-work-first) #carousel-top-controls:empty {
+  display: none;
+}
+[aria-label="Music collection"] article:has(.archive-audio-work-first) {
+  padding-top: 0 !important;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details-work-first {
+  margin-bottom: .5rem;
+}
