@@ -744,3 +744,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 }
 .country-action-bar > div > button[aria-haspopup="menu"]:hover { background: #e8d5a6; }
 .country-action-bar > div > button[aria-haspopup="menu"] svg { width: 18px; height: 18px; }
+
+/* Emphasise quick menu links without underlining them. */
+#root .menu-quick-links > :is(a,button):hover { font-weight: 700; text-decoration: none !important; }
