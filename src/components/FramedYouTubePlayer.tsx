@@ -205,7 +205,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
         </div>
 
         {/* Custom Archival Transport & Scrub Bar */}
-        <div className="px-2 py-1.5 bg-[#FAF8F5] border border-stone-200/90 rounded flex items-center gap-2 text-left">
+        <div className="min-h-[42px] rounded-full bg-[#eceff0] px-3 py-1.5 flex items-center gap-2 text-left">
           {/* Play / Pause */}
           <button
             type="button"
@@ -250,7 +250,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
             value={effectiveDuration > 0 ? clampedCurrent : 0}
             disabled={effectiveDuration <= 0}
             onChange={(e) => player.seekDirectTo(parseFloat(e.target.value))}
-            className="flex-1 min-w-0 h-1.5 accent-[#765B37] bg-stone-300 rounded-lg cursor-pointer disabled:opacity-50"
+            className="flex-1 min-w-0 h-1.5 accent-[#26333d] bg-stone-300 rounded-lg cursor-pointer disabled:opacity-50"
             aria-label={`Timeline scrubber for ${withoutSymphonyKey(title)}`}
           />
 
@@ -289,7 +289,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
               step={5}
               value={player.isMuted ? 0 : player.volume}
               onChange={(e) => player.setUserVolume(parseFloat(e.target.value))}
-              className="hidden sm:inline-block w-12 h-1 accent-[#765B37] bg-stone-300 rounded cursor-pointer"
+              className="hidden sm:inline-block w-12 h-1 accent-[#26333d] bg-stone-300 rounded cursor-pointer"
               aria-label={`Volume slider for ${withoutSymphonyKey(title)}`}
             />
           </div>
