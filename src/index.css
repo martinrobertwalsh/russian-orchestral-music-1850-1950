@@ -505,3 +505,22 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 [aria-label="Music collection"] .archive-audio-work-first .player-details-work-first {
   margin-bottom: .5rem;
 }
+
+@media (min-width: 640px) {
+  .country-collection-bar {
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .country-collection-tabs {
+    gap: .375rem;
+  }
+  .country-collection-tabs button {
+    gap: .25rem;
+    padding-inline: .375rem;
+    font-size: .75rem;
+  }
+  .country-collection-name {
+    font-size: 1.125rem;
+  }
+}
