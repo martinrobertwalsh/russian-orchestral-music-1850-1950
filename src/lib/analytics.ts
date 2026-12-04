@@ -1,5 +1,6 @@
+import {installListeningAnalytics} from './listeningAnalytics.mjs';
 type GoatCounter = {
-  count?: (data: { path: string; title: string }) => void;
+  count?: (data: { path: string; title: string; event?: boolean }) => void;
   no_onload?: boolean;
 };
 
@@ -9,9 +10,14 @@ declare global {
   }
 }
 
-const GOATCOUNTER_ENDPOINT = import.meta.env.VITE_GOATCOUNTER_ENDPOINT || ''; 
+const GOATCOUNTER_ENDPOINT = import.meta.env.VITE_GOATCOUNTER_ENDPOINT || 'https://forgotten-british-composers.goatcounter.com/count';
 const GOATCOUNTER_SCRIPT_SRC = 'https://gc.zgo.at/count.js';
 
+const pendingEvents: Array<{path:string;title:string;event:true}> = [];
+const sendListeningEvent = (event: {path:string;title:string;event:true}) => {
+ if (window.goatcounter?.count) window.goatcounter.count(event);
+ else if (pendingEvents.length < 100) pendingEvents.push(event);
+};
 let initialized = false;
 let pendingPage: { path: string; title: string } | null = null;
 let lastSentKey = '';
@@ -24,6 +30,7 @@ let lastSentAt = 0;
 export const initAnalytics = () => {
   if (typeof window === 'undefined' || initialized || !GOATCOUNTER_ENDPOINT) return;
   initialized = true;
+  installListeningAnalytics(sendListeningEvent, 'Russia');
 
   window.goatcounter = {
     ...(window.goatcounter || {}),
@@ -39,6 +46,7 @@ export const initAnalytics = () => {
   script.src = GOATCOUNTER_SCRIPT_SRC;
   script.dataset.goatcounter = GOATCOUNTER_ENDPOINT;
   script.onload = () => {
+    if (window.goatcounter?.count) pendingEvents.splice(0).forEach(event => window.goatcounter!.count!(event));
     if (pendingPage && window.goatcounter?.count) {
       const next = pendingPage;
       pendingPage = null;
