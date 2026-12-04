@@ -49,7 +49,9 @@ export function PlayerHeading({title,caption,source='',workFirst=false}:{title:s
   },[title,captionText,source,workFirst]);
   const contextWork=details.work!==withoutSymphonyKey(details.work)?[details.work,details.date&&("(" + details.date + ")")].filter(Boolean).join(" "):undefined;
   const composerHeading=showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role={workFirst?undefined:'heading'} aria-level={workFirst?undefined:1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>;
-  const workHeading=<div className="player-work-title" data-context-work={contextWork} role="heading" aria-level={workFirst?1:2}>{withoutSymphonyKey(details.work)}{details.date&&` (${details.date})`}</div>;
+  const workLabel=withoutSymphonyKey(details.work);
+  const lastWordStart=workLabel.lastIndexOf(" ")+1;
+  const workHeading=<div className="player-work-title" data-context-work={contextWork} role="heading" aria-level={workFirst?1:2}>{details.date?<>{workLabel.slice(0,lastWordStart)}<span className="whitespace-nowrap">{workLabel.slice(lastWordStart)} ({details.date})</span></>:workLabel}</div>;
   return <div ref={root} className={workFirst?'player-details player-details-work-first':'player-details'} aria-label="Recording details">
     {workFirst?<>{workHeading}{!countryRow&&composerHeading}</>:<>{composerHeading}{workHeading}</>}
     {countryRow&&showComposer&&details.name&&createPortal(<span className="recording-collection-composer">{details.name}</span>,countryRow)}

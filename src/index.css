@@ -613,3 +613,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   font-size: 14px;
   text-transform: uppercase;
 }
+
+@media (max-width: 420px) {
+  [aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-work-title {
+    font-size: clamp(21px, 6.4vw, 26px);
+  }
+}
