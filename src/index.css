@@ -747,3 +747,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 /* Emphasise quick menu links without underlining them. */
 #root .menu-quick-links > :is(a,button):hover { font-weight: 700; text-decoration: none !important; }
+
+/* Match the approved left-aligned recording button rows. */
+[aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets { justify-content: flex-start !important; }
+.recording-movement-buttons > button { font-weight: 400 !important; box-shadow: none !important; background: #fff; }
