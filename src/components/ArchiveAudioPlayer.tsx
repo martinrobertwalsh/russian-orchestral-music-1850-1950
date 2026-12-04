@@ -31,8 +31,8 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   {showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>}
   <PlayerHeading title={title} source={src} workFirst/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
-   <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
-    <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
+   <div className="mb-1 flex items-start justify-end gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
+
     {showBack&&<ComposerShareLink/>}
    </div>
    <div data-recording-kind={sample?'sample':'full'} className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{sample?'SAMPLE':'FULL WORK'}</div>
