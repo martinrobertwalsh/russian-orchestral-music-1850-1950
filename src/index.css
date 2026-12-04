@@ -619,3 +619,12 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     font-size: clamp(21px, 6.4vw, 26px);
   }
 }
+
+/* Keep the Zolotarev work title and date on one line beside the return arrow. */
+#zolotarev-ouverture-fantasie-audio-player {
+  container-type: inline-size;
+}
+[aria-label="Music collection"] #zolotarev-ouverture-fantasie-audio-player .player-details.player-details-work-first .player-work-title {
+  font-size: min(32px, calc((100cqw - 88px) / 11));
+  white-space: nowrap;
+}
