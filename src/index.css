@@ -708,3 +708,17 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Collection switching belongs on the composer list, not the recording page. */
 [aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-tabs > button { display: none; }
 [aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-tabs { min-height: 36px; }
+
+/* Composer and work share a left-aligned heading above the recording. */
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first {
+  padding-left: 0 !important;
+  padding-right: 34px;
+  text-align: left !important;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first :is(.player-composer-name, .player-work-title) {
+  font-size: clamp(18px, 3.9vw, 26px) !important;
+  font-weight: 400;
+  line-height: 1.2;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-composer-name { color: #000 !important; margin-top: 0; }
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-work-title { color: #78350f !important; margin-top: 4px; }
