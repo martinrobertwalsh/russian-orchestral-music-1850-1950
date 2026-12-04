@@ -44,13 +44,13 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Full Works Composers (A–Z)',
 }) => {
-  const selectCard=(id:string)=>{if(onSelectCard)rememberComposerVisit(id);try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
+  const selectCard=(id:string)=>{if(onSelectCard)rememberComposerVisit(id);try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);if(window.matchMedia('(max-width: 767px)').matches)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));};
   useSharedComposer(cards,selectCard);
 
   const openComposer = (id: string) => {
     selectCard(id);
     const compactLandscape = window.matchMedia('(orientation: landscape) and (min-width: 768px) and (max-width: 1366px) and (max-height: 640px)').matches;
-    window.scrollTo(compactLandscape
+    window.scrollTo(window.matchMedia('(max-width: 767px)').matches || compactLandscape
       ? { top: 0, behavior: 'instant' }
       : { top: 380, behavior: 'smooth' });
   };
