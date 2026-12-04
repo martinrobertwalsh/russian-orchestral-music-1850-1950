@@ -126,7 +126,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
         </li>
        ))}
       </ul>}
-      {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work overview</h3>}
+      {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work notes</h3>}
       {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{withoutLinks(children,showOverview)}</div></InAboutPopup.Provider>:children}
      </div>
     </div>
