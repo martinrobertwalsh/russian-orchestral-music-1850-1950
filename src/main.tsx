@@ -1,3 +1,4 @@
+import {initMenuModalReturn} from './lib/menuModalReturn';
 import {initComposerHistory} from './utils/composerHistory';
 import {initPageLoadRecovery} from './lib/pageLoadRecovery';
 import {initModalScrollLock} from './lib/modalScrollLock';
@@ -10,5 +11,6 @@ initPageLoadRecovery();
 initAnalytics();
 initComposerHistory();
 initModalScrollLock();
+initMenuModalReturn();
 
 createRoot(document.getElementById('root')!).render(<App />);
