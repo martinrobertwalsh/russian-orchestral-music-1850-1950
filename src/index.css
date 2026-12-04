@@ -726,3 +726,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Keep the recording label quiet and make sharing easier to find. */
 .archive-audio-work-first [data-recording-kind="full"] { font-size: 14px; line-height: 22px; }
 .archive-audio-work-first [data-composer-share] > button { font-size: 20px; line-height: 1.2; }
+
+/* Compact movement buttons with slightly larger, readable labels. */
+.recording-movement-buttons > button { padding: 4px 8px !important; font-size: 15px !important; line-height: 1.25; }
