@@ -542,6 +542,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   text-align: center;
   font-size: clamp(1.125rem, 4vw, 2.5rem);
 }
+[aria-label="Music collection"] article .archive-audio-work-first {
+  margin-inline: auto;
+}
 [aria-label="Music collection"] article .space-y-6:has(> .archive-audio-work-first) {
   max-width: 28rem;
   margin-inline: auto;
