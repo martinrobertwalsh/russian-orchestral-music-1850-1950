@@ -83,7 +83,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               aria-label="Country websites"
               className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-[360px] sm:w-[460px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-4 sm:p-5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-2 max-h-[70dvh] overflow-y-auto"
             >
-<div className="grid grid-cols-3 items-center gap-2 rounded border border-[#bda77e] bg-[#f4eddf] px-3 py-2 mb-2 font-serif text-sm sm:text-base text-amber-900">
+<div className="menu-quick-links grid grid-cols-3 items-center gap-2 rounded border border-[#bda77e] bg-[#f4eddf] px-3 py-2 mb-2 font-serif text-sm sm:text-base text-amber-900">
 <a role="menuitem" href="/orchestral-music-1850-1950/" onClick={()=>setIsMenuOpen(false)} className="justify-self-start text-left hover:underline underline-offset-4">HOME PAGE</a>
 <button role="menuitem" type="button" onClick={()=>{setIsMenuOpen(false);onOpenWelcome();}} className="justify-self-center text-center hover:underline underline-offset-4 cursor-pointer">WELCOME</button>
 <button role="menuitem" type="button" onClick={()=>{setIsMenuOpen(false);onTabChange('contact');}} className="justify-self-end text-right hover:underline underline-offset-4 cursor-pointer">CONTACT</button>
