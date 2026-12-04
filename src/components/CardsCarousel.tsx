@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {useSharedComposer} from '../utils/shareNavigation';
 import {carouselPortrait} from '../utils/carouselPortrait';
 import { createPortal } from 'react-dom';
@@ -337,7 +338,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     {/* Notable Work highlight */}
                     <div className="composer-card-work mt-4 pt-3 border-t border-stone-100 text-xs">
                       <div className="font-serif font-semibold text-stone-800 text-base sm:text-lg leading-snug">
-                        {article.notableWork.split(/\s*·\s*|\n/).map((work, index) => <span key={index} className="block">{work}</span>)}
+                        {article.notableWork.split(/\s*·\s*|\n/).map((work, index) => <span key={index} className="block">{withoutSymphonyKey(work)}</span>)}
                       </div>
                     </div>
                   </div>
@@ -430,7 +431,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                           {forenames && <span className="font-normal">, {forenames}</span>}
                         </div>
                         <div className="font-serif italic text-xs text-stone-600 truncate mt-0.5">
-                          {card.notableWork.split(/\s*·\s*|\n/).map((work, index) => <span key={index} className="block">{work}</span>)}
+                          {card.notableWork.split(/\s*·\s*|\n/).map((work, index) => <span key={index} className="block">{withoutSymphonyKey(work)}</span>)}
                         </div>
                       </div>
                       <span className="font-mono text-xs text-stone-500 tabular-nums shrink-0">

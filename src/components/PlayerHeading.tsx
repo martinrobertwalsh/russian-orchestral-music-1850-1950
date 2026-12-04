@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import React,{createContext,useContext,useLayoutEffect,useRef,useState} from 'react';
 import catalog from '../data/shareCatalog.json';
 
@@ -43,8 +44,9 @@ export function PlayerHeading({title,caption,source=''}:{title:string;caption?:R
     const preceding=Array.from(article?.querySelectorAll('h2')??[]).filter(element=>root.current&&Boolean(element.compareDocumentPosition(root.current)&Node.DOCUMENT_POSITION_FOLLOWING)).at(-1)?.textContent??'';
     setDetails({name:composer,dates:dates||item?.dates||'',work,date:dateIn(title)||dateIn(captionText)||dateIn(segment??'')||dateIn(preceding)});
   },[title,captionText,source]);
+  const contextWork=details.work!==withoutSymphonyKey(details.work)?[details.work,details.date&&("(" + details.date + ")")].filter(Boolean).join(" "):undefined;
   return <div ref={root} className="player-details" aria-label="Recording details">
     {showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role="heading" aria-level={1}>{details.name}{details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>}
-    <div className="player-work-title" role="heading" aria-level={2}>{details.work}{details.date&&` (${details.date})`}</div>
+    <div className="player-work-title" data-context-work={contextWork} role="heading" aria-level={2}>{withoutSymphonyKey(details.work)}{details.date&&` (${details.date})`}</div>
   </div>;
 }

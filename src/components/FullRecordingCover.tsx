@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 const samplePortraits:Record<string,string>={};
 interface CoverDetails{composerName?:string;dates?:string;portraitSrc?:string;workTitle?:string;workSubtitle?:string;workDate?:string;}
@@ -18,7 +19,7 @@ export function FullRecordingCover({title,details,sample=false,caption}:{title:s
   setDiscovered({workDate,composerName:name||parts[0],dates:dateMatch?.[1]||'',portraitSrc:portrait?.src||(samplePortraits[name]?import.meta.env.BASE_URL+samplePortraits[name]:undefined),workTitle:sample?(article?.querySelector('h2')?.textContent?.trim()||parts.slice(1).join(' — ')):(parts.length>1?parts.slice(1).join(' — '):title)});
  },[title,sample,caption]);
  const cover={...discovered,...details};
- const work=[cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — ');
+ const work=withoutSymphonyKey([cover.workTitle,cover.workSubtitle].filter(Boolean).join(' — '));
  const plainWork=work
   .replace(/\bOp(?:us)?\.?\s*\d+[a-z]?(?:\s*[,;]?\s*No\.?\s*\d+)?/gi,'')
   .replace(/\([^)]*\b(?:18|19|20)\d{2}[^)]*\)/g,'')
