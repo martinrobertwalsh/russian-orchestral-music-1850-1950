@@ -1,3 +1,4 @@
+import {CornerDownLeft} from 'lucide-react';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
@@ -134,17 +135,18 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   };
 
   return (
-    <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><span aria-hidden="true" className="composer-index-symbol">𝄞 <span className="composer-index-arrow">←</span></span><span>Composer index</span></button>
-      <ComposerShareLink/>
-      <PlayerHeading title={title} caption={caption}/>
+    <div id={`${iframeId}-container`} className={`archive-audio-work-first ${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
+      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>
+
+      <PlayerHeading title={title} caption={caption} workFirst/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
-      <div onClick={event=>{
-        if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]')){
-          player.togglePlay();
-        }
-      }} className="cursor-pointer bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
+      <div className="rounded-lg border border-[#b08a36] bg-white p-3">
+        <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
+          <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
+          <ComposerShareLink/>
+        </div>
+        <div className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{withoutSymphonyKey(title.replace(/^.*?\s+[—–-]\s+/,'').replace(/\s*\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)\s*$/i,''))}</div>
         {/* Recording cover and video viewport */}
         <div hidden className={`recording-video-viewport relative w-full h-[120px] overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe

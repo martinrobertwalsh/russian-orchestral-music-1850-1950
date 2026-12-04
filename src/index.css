@@ -442,3 +442,33 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     margin-block-end: .5rem;
   }
 }
+
+/* Work-first recording title treatment. */
+[aria-label="Music collection"] .player-details.player-details-work-first .player-work-title {
+  margin-top: 0;
+  font-size: clamp(30px, 4.5vw, 36px);
+}
+[aria-label="Music collection"] .player-details.player-details-work-first .player-composer-name {
+  margin-top: 4px;
+  font-size: 19px;
+}
+[aria-label="Music collection"] .player-details.player-details-work-first .player-composer-dates {
+  font-size: 15px;
+}
+
+.player-composer-return svg.archive-audio-back-arrow{width:22px!important;height:22px!important}
+
+.archive-audio-work-first button.player-composer-return[aria-label="Composer index"] {
+  width: 34px;
+  min-height: 30px;
+  height: 30px !important;
+  float: right;
+  justify-content: center;
+  margin: 3px 0 0 10px !important;
+  padding: 0 !important;
+}
+.archive-audio-work-first .player-details-work-first {
+  display: flow-root;
+  clear: none;
+  margin-top: 2px;
+}
