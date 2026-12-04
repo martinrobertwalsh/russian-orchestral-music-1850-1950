@@ -773,3 +773,21 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* No empty hero or collection toolbar on recording pages. */
 #root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero { display:none!important; height:0!important; min-height:0!important; margin:0!important; padding:0!important; }
 [aria-label="Music collection"]:has(.archive-audio-work-first) > .country-collection-bar { display:none!important; }
+
+/* Shared recording-page scheme, matching the approved Ropartz panel. */
+#root [aria-label="Music collection"] article:has(.archive-audio-work-first) {
+  background:transparent;
+  padding-top:20px!important;
+  padding-bottom:0;
+}
+#root [aria-label="Music collection"] article:has(.archive-audio-work-first) > .max-w-4xl {
+  width:100%;
+  max-width:30rem;
+  padding-inline:1rem;
+  padding-top:1.25rem;
+  padding-bottom:3rem;
+  background:#f7f2e7;
+}
+#root [aria-label="Music collection"] article .player-details.player-details-work-first .player-work-title {
+  font-size:clamp(22px,4.4vw,30px)!important;
+}
