@@ -734,3 +734,13 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .country-action-bar { max-width: 7rem !important; grid-template-columns: minmax(0, 1fr); }
 
 .country-action-bar .menu-quick-links { border: 1px solid #bda77e !important; }
+
+/* Make the main navigation easy to find. */
+.country-action-bar { max-width: 9rem !important; }
+.country-action-bar > div > button[aria-haspopup="menu"] {
+  min-height: 38px; font-size: 16px !important; font-weight: 600;
+  background: #f0e2bd; color: #211c15; border: 1px solid #ad8b43;
+  box-shadow: 0 3px 8px rgb(28 25 23 / 20%);
+}
+.country-action-bar > div > button[aria-haspopup="menu"]:hover { background: #e8d5a6; }
+.country-action-bar > div > button[aria-haspopup="menu"] svg { width: 18px; height: 18px; }
