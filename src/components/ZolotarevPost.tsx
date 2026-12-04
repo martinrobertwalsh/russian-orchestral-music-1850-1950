@@ -16,8 +16,8 @@ export function ZolotarevPost({onBack}:{onBack:()=>void}) {
         </div>
         <p data-work-about={0} className="font-serif text-lg sm:text-xl">Listen to a complete audio realisation of <strong className="audio-work-reference">Ouverture Fantasie</strong> (1907).</p>
         <ScoreSnippetTrigger
-          src={import.meta.env.BASE_URL+'assets/zolotarev-ouverture-fantasie-score.png'}
-          alt="Excerpt from Zolotarev’s Ouverture Fantasie showing the Lento marking"
+          src={import.meta.env.BASE_URL+'assets/zolotarev-ouverture-fantasie-opening.png'}
+          alt="Opening score page of Ouverture Fantasie, marked Largo"
           modalTitle="Ouverture Fantasie (1907)"
           modalSubtitle="Score excerpt"
         />
