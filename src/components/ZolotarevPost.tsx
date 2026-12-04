@@ -19,7 +19,7 @@ export function ZolotarevPost({onBack}:{onBack:()=>void}) {
         <section data-work-about={0} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
           <h3 className="font-serif text-3xl font-semibold leading-tight text-black">Ouverture Fantasie (1907)</h3>
           <p><strong>Single movement:</strong> Largo opening.</p>
-          <h4 className="font-semibold text-amber-900">Background</h4>
+          <h4 className="font-semibold text-amber-900">Work notes</h4>
           <p>The orchestral score was published in 1907 as <em>Ouverture-Fantaisie</em>, Op. 22. It gives the composer’s name as B. Zolotareff, the spelling visible in the score snippet. The overture belongs to his early orchestral output, alongside the earlier <em>Fête villageoise</em> and <em>Rhapsodie hébraïque</em>.</p>
           <h4 className="font-semibold text-amber-900">Orchestration</h4>
           <p>The quiet opening builds its sonority in layers. The horns sustain a soft foundation while the bassoons and clarinets enter with short, staggered phrases. The upper woodwinds and heavier brass have rests on the opening page, leaving the darker colours of the orchestra exposed.</p>
