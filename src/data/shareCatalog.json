@@ -7,5 +7,14 @@
     "image": "/russian-orchestral-music-1850-1950/assets/zolotarev.webp",
     "collection": "archive",
     "url": "https://martinrobertwalsh.github.io/russian-orchestral-music-1850-1950/share/archive/zolotarev/"
+  },
+  {
+    "id": "vasilenko",
+    "name": "Sergei Vasilenko",
+    "dates": "1872–1956",
+    "work": "Symphony No. 1 (1906)",
+    "image": "/russian-orchestral-music-1850-1950/assets/vasilenko.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/russian-orchestral-music-1850-1950/share/to-follow/vasilenko/"
   }
 ]
