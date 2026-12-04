@@ -704,3 +704,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   margin-inline: auto;
   justify-content: center !important;
 }
+
+/* Collection switching belongs on the composer list, not the recording page. */
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-tabs > button { display: none; }
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-tabs { min-height: 36px; }
