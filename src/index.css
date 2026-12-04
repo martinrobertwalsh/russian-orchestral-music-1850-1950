@@ -769,3 +769,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .recording-context-notes :is(h1,h2,h3,h4,h5,h6) { margin:1.25rem 0 .5rem!important; font-size:20px!important; line-height:1.3!important; font-weight:400!important; color:#78350f!important; }
 .recording-context-notes :is(p,blockquote,ul,ol):last-child { margin-bottom:0!important; }
 @media(min-width:640px){ .recording-context-content {font-size:20px;} .recording-context-content > .recording-context-work-title,.recording-context-content > .recording-context-notes-title,.recording-context-notes :is(h1,h2,h3,h4,h5,h6) {font-size:24px!important;} }
+
+/* No empty hero or collection toolbar on recording pages. */
+#root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero { display:none!important; height:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+[aria-label="Music collection"]:has(.archive-audio-work-first) > .country-collection-bar { display:none!important; }
