@@ -27,6 +27,7 @@ function withoutLinks(children:React.ReactNode,moveOverview=false):React.ReactNo
    || (typeof child.type==='string'&&/^(?:article|section|main|header|footer|div|p)$/.test(child.type));
   if(isLayout&&!React.Children.toArray(content).some(node=>typeof node!=='string'||node.trim()))return null;
   if(child.type==='a')return <>{content}</>;
+  if(typeof child.type==='string'&&/^h[1-6]$/.test(child.type)&&/^(?:Symphony|Symphonies|Sinfonie|Sinfonia)/i.test(textOf(child.props.children)))return React.cloneElement(child as React.ReactElement<Record<string,unknown>>,{'data-symphony-context-title':true},content);
   return child.props.children===undefined?child:React.cloneElement(child,{},content);
  });
 }
@@ -132,7 +133,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
      <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'recording-biography-content p-4 sm:p-6'}`}>
-      {contextWork&&<h3 className="mb-3 font-serif text-xl font-semibold">{contextWork}</h3>}
+      {contextWork&&<h3 data-symphony-context-title={/^(?:Symphony|Symphonies|Sinfonie|Sinfonia)\b/i.test(contextWork)||undefined} className="mb-3 font-serif text-xl font-semibold">{contextWork}</h3>}
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">

@@ -754,3 +754,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 /* Reading controls always start at their recording player, even in older page wrappers. */
 #root .recording-score-snippets { justify-content: flex-start !important; text-align: left; }
+
+/* Symphony headings in Context match the Work notes heading size. */
+.recording-context-content [data-symphony-context-title] { font-size: 20px !important; color: #000 !important; line-height: 1.3; }
+@media (min-width: 640px) { .recording-context-content [data-symphony-context-title] { font-size: 24px !important; } }
