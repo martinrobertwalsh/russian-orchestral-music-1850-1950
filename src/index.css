@@ -733,7 +733,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Keep just Menu in the action bar; Home Page and Contact live inside it. */
 .country-action-bar { max-width: 7rem !important; grid-template-columns: minmax(0, 1fr); }
 
-.country-action-bar .menu-quick-links { border: 1px solid #bda77e !important; }
+#root .country-action-bar .menu-quick-links { border: 1px solid #bda77e !important; }
 
 /* Make the main navigation easy to find. */
 .country-action-bar { max-width: 9rem !important; }
