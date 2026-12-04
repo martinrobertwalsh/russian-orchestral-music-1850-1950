@@ -35,7 +35,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
     <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
     {showBack&&<ComposerShareLink/>}
    </div>
-   <div className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{label}</div>
+   <div className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{sample?'SAMPLE':'FULL WORK'}</div>
    <audio ref={audio} src={src} preload="metadata" controls aria-label={label} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&& <p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
