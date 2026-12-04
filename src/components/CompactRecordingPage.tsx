@@ -26,7 +26,7 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
   const direct=flattened(props.children);
   const buttons=direct.filter(child=>React.isValidElement(child)&&child.type==='button') as React.ReactElement<Record<string,any>>[];
   if(node.type==='div'&&buttons.length>=2&&direct.every(child=>React.isValidElement(child)&&child.type==='button')&&buttons.every(button=>/\bmov\b|movement|jump to/i.test(textOf(button.props.children)+' '+(button.props.title??'')))){
-   top.push(React.cloneElement(node,{key:'movements-'+top.length,className:'mt-4 flex flex-wrap items-center justify-start gap-2'},buttons.map((button,index)=>React.cloneElement(button,{key:index},flattened(button.props.children).filter(child=>!React.isValidElement(child)||!['Play','svg'].includes(typeof child.type==='string'?child.type:(child.type as any)?.displayName??(child.type as any)?.name))))));return null;
+   top.push(React.cloneElement(node,{key:'movements-'+top.length,className:'recording-movement-buttons mt-4 flex flex-wrap items-center justify-center gap-2'},buttons.map((button,index)=>React.cloneElement(button,{key:index},flattened(button.props.children).filter(child=>!React.isValidElement(child)||!['Play','svg'].includes(typeof child.type==='string'?child.type:(child.type as any)?.displayName??(child.type as any)?.name))))));return null;
   }
   return props.children===undefined?node:React.cloneElement(node,{},React.Children.map(props.children,walk));
  }

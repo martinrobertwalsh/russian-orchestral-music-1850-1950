@@ -696,3 +696,11 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   font-weight: 400 !important;
   padding-inline: 10px !important;
 }
+
+/* Centre movement navigation within the same width as its recording player. */
+[aria-label="Music collection"] .recording-movement-buttons {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  justify-content: center !important;
+}
