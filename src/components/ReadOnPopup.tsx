@@ -130,7 +130,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
       <h2 id={title} className="m-0 border-0 p-0 font-serif text-3xl font-bold leading-tight sm:text-4xl text-amber-900">{label==='CONTEXT'?'Context':label}</h2>
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
-     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'p-4 sm:p-6'}`}>
+     <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'recording-biography-content p-4 sm:p-6'}`}>
       {contextWork&&<h3 className="mb-3 font-serif text-xl font-semibold">{contextWork}</h3>}
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(

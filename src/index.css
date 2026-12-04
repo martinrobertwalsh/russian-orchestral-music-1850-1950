@@ -628,3 +628,50 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   font-size: min(32px, calc((100cqw - 88px) / 11));
   white-space: nowrap;
 }
+
+/* Biography typography follows the Ropartz pop-up. */
+.recording-biography-content {
+  font-family: var(--font-serif);
+  --biography-text-size: 1.125rem;
+  font-size: var(--biography-text-size);
+  line-height: 1.625;
+  color: var(--color-stone-900);
+}
+.recording-biography-content :is(p, ul, ol, li, blockquote) {
+  font-family: var(--font-serif);
+  font-size: var(--biography-text-size);
+  line-height: 1.625;
+}
+.recording-biography-content p {
+  font-weight: 400;
+  text-align: start;
+  color: inherit;
+  margin-block: 0;
+}
+.recording-biography-content p + p {
+  margin-block-start: 1rem;
+}
+.recording-biography-content p::first-letter {
+  float: none;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.recording-biography-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: inherit;
+  margin-block: 1rem .5rem;
+}
+.recording-biography-content h1 {
+  font-size: 1.875rem;
+  margin-block: 0 1rem;
+}
+@media (min-width: 640px) {
+  .recording-biography-content {
+    --biography-text-size: 1.25rem;
+  }
+}
