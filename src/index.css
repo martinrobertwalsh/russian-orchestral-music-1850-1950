@@ -722,3 +722,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 }
 [aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-composer-name { color: #000 !important; margin-top: 0; }
 [aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-work-title { color: #78350f !important; margin-top: 4px; }
+
+/* Keep the recording label quiet and make sharing easier to find. */
+.archive-audio-work-first [data-recording-kind="full"] { font-size: 14px; line-height: 22px; }
+.archive-audio-work-first [data-composer-share] > button { font-size: 20px; line-height: 1.2; }

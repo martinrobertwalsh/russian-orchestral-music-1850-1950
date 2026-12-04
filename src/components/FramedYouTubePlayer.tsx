@@ -146,7 +146,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION ♫</span>
           <ComposerShareLink/>
         </div>
-        <div className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{isSample?'SAMPLE':'FULL WORK'}</div>
+        <div data-recording-kind={isSample?'sample':'full'} className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{isSample?'SAMPLE':'FULL WORK'}</div>
         {/* Recording cover and video viewport */}
         <div hidden className={`recording-video-viewport relative w-full h-[120px] overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
