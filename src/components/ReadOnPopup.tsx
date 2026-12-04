@@ -1,3 +1,5 @@
+import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
+import {Music2} from 'lucide-react';
 import {withoutSymphonyKeysInText} from '../utils/symphonyTitleText';
 import {returnToPlayerArrow} from '../utils/returnToPlayerArrow';
 import React,{useEffect,useId,useRef,useState} from 'react';
@@ -59,9 +61,12 @@ export function splitRecordingReading(children:React.ReactNode){
   const target=props['data-work-about'] as number | number[] | undefined;
   const recordings=target===undefined?[]:Array.isArray(target)?target:[target];
   const recording=recordings[0]??index;
-  if((node.type==='button'&&/score\s+snippet/i.test(textOf(props.children)))||/score\s+snippet/i.test(props.buttonLabel??'')){
+  if(node.type===ScoreSnippetTrigger||(node.type==='button'&&/score\s+snippet/i.test(textOf(props.children)))||/score\s+snippet/i.test(props.buttonLabel??'')){
    const snippets=workAt(recording).snippets;
-   snippets.push(<div key={snippets.length} className="recording-snippet-control">{node}</div>);
+   const snippet=node.type==='button'
+    ?React.cloneElement(node,{},<><Music2 className="shrink-0" aria-hidden="true"/><span>Snippet</span></>)
+    :node;
+   snippets.push(<div key={snippets.length} className="recording-snippet-control">{snippet}</div>);
    return null;
   }
   if((typeof node.type==='function'&&typeof props.onClose==='function'&&typeof props.src==='string')||(typeof props.className==='string'&&/\bfixed\b/.test(props.className)&&/\binset-0\b/.test(props.className))){

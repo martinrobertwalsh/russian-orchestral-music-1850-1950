@@ -1,7 +1,7 @@
 import {withoutSymphonyKeysInText} from '../utils/symphonyTitleText';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import React, { useEffect, useState } from 'react';
-import { FileText, X } from 'lucide-react';
+import { Music2, X } from 'lucide-react';
 
 export interface ScoreSnippetTriggerProps {
   src: string;
@@ -14,7 +14,6 @@ export interface ScoreSnippetTriggerProps {
 export const ScoreSnippetTrigger: React.FC<ScoreSnippetTriggerProps> = ({
   src,
   alt,
-  buttonLabel = 'SCORE SNIPPET',
   modalTitle,
   modalSubtitle,
 }) => {
@@ -39,8 +38,8 @@ export const ScoreSnippetTrigger: React.FC<ScoreSnippetTriggerProps> = ({
         className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-amber-50/70 text-stone-800 hover:text-amber-900 border border-stone-300 hover:border-amber-800/60 rounded-md font-mono text-xs font-semibold tracking-wider uppercase shadow-2xs transition-colors cursor-pointer"
         title={modalTitle}
       >
-        <FileText className="w-3.5 h-3.5 text-amber-900 shrink-0" aria-hidden="true" />
-        <span>{buttonLabel}</span>
+        <Music2 className="w-3.5 h-3.5 text-amber-900 shrink-0" aria-hidden="true" />
+        <span>Snippet</span>
       </button>
 
       {isOpen && (
