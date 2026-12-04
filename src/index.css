@@ -557,3 +557,59 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     margin-left: 0;
   }
 }
+
+/* Shared recording-page layout based on the approved Carnaval page. */
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-name {
+  position: static;
+  order: 4;
+  transform: none;
+  margin-left: auto;
+  color: #89651f;
+}
+.recording-collection-composer {
+  order: 3;
+  flex: 1;
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1rem, 3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #89651f;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 880px) {
+  .recording-collection-composer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+[aria-label="Music collection"] article .archive-audio-work-first {
+  position: relative;
+  max-width: 28rem;
+}
+[aria-label="Music collection"] .archive-audio-work-first button.player-composer-return[aria-label="Composer index"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-inline: 0 !important;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first {
+  padding-inline: 44px;
+  text-align: center;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-work-title {
+  color: #000;
+}
+[aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets {
+  max-width: 28rem;
+  margin-inline: auto;
+  justify-content: center;
+}
+[aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
+  min-height: 36px;
+  padding: 7px 15px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
