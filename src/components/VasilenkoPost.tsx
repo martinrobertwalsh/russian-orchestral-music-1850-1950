@@ -6,7 +6,7 @@ import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 export function VasilenkoPost({onBack}:{onBack:()=>void}){
  const player=useArchiveWorkPlayer();
  return <article id="vasilenko-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8"><div className="max-w-4xl mx-auto">
- <ArchiveAudioPlayer title="Symphony No. 1 (1906)" src="https://archive.org/download/vasilenko-symphony-no-1-sample/Vasilenko%20Symphony%20No%201%20sample.mp3?v=fade4" audioRef={player.audioRef} id="vasilenko-symphony-1-sample-player" showBack sample/>
+ <ArchiveAudioPlayer title="Symphony No. 1 (1906)" src="https://archive.org/download/vasilenko-symphony-no-1-sample/Vasilenko%20Symphony%20No%201%20sample.mp3?v=4m15-fade3" audioRef={player.audioRef} id="vasilenko-symphony-1-sample-player" showBack sample/>
  <ReadOnPopup id="vasilenko">
  <h1 className="font-serif text-3xl mb-4">Sergei Vasilenko (1872–1956)</h1>
  <div className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
