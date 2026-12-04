@@ -149,11 +149,38 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
 }
 
 export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;biography?:React.ReactNode;sample?:boolean}){
+ const linksRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const links=linksRef.current;if(!links)return;
+  let cancelled=false;
+  const align=()=>{
+   if(cancelled)return;
+   const buttons=Array.from(links.querySelectorAll<HTMLElement>('.recording-reading-button,.recording-snippet-control > button'));
+   if(!buttons.length)return;
+   let previous=links.previousElementSibling;let row:HTMLElement|null=null;
+   while(previous&&!row){
+    row=previous.matches('.recording-movement-buttons')?previous as HTMLElement:previous.querySelector<HTMLElement>('.recording-movement-buttons');
+    if(previous.matches('.archive-audio-work-first'))break;
+    previous=previous.previousElementSibling;
+   }
+   if(!row||!row.parentElement)return;
+   const first=buttons[0].getBoundingClientRect(),last=buttons[buttons.length-1].getBoundingClientRect();
+   if(last.top>first.top+5)return;
+   row.style.width=(last.right-first.left)+'px';
+   row.style.marginLeft=(first.left-row.parentElement.getBoundingClientRect().left)+'px';
+   row.style.marginRight='0';
+   row.style.display='grid';row.style.gridTemplateColumns='repeat('+row.children.length+', minmax(0,1fr))';
+  };
+  const observer=new ResizeObserver(align);observer.observe(links);
+  links.querySelectorAll('.recording-reading-button,.recording-snippet-control > button').forEach(button=>observer.observe(button));
+  window.addEventListener('resize',align);document.fonts.ready.then(align);align();
+  return()=>{cancelled=true;observer.disconnect();window.removeEventListener('resize',align);};
+ },[]);
  const hasNotes=sample
   ?React.Children.toArray(withoutLinks(work?.notes)).length>0&&textOf(work?.notes).trim()!==noWorkNotesMessage
   :!!work?.notes.length;
  const movements=sample&&!hasNotes?undefined:work?.movements;
- return <div className="recording-score-snippets mt-4 mb-2">
+ return <div ref={linksRef} className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
   <ReadingButton label="CONTEXT" movements={movements}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
   {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
