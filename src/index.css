@@ -512,15 +512,19 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   }
 }
 @media (max-width: 420px) {
-  .country-collection-tabs {
+  [aria-label="Music collection"]:has(.country-collection-tabs) {
+    margin-inline: .5rem;
+    padding-inline: .5rem;
+  }
+  [aria-label="Music collection"] .country-collection-tabs {
     gap: .375rem;
   }
-  .country-collection-tabs button {
+  [aria-label="Music collection"] .country-collection-tabs button {
     gap: .25rem;
     padding-inline: .375rem;
     font-size: .75rem;
   }
-  .country-collection-name {
+  [aria-label="Music collection"] .country-collection-name {
     font-size: 1.125rem;
   }
 }
