@@ -675,3 +675,17 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     --biography-text-size: 1.25rem;
   }
 }
+
+/* Keep page layout spacers out of the biography heading and opening paragraph. */
+.recording-biography-content :is(div, section, header):empty {
+  display: none;
+}
+.recording-biography-content :is(div, section, header):has(p):not(:is(p, :has(p)) ~ *) {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+.recording-biography-content :is(div, section, header):has(h1):not(:has(p)) {
+  margin-block-end: 0;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
