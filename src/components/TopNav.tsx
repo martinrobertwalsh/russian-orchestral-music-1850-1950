@@ -52,7 +52,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   return (
     <nav className="w-full bg-[#FAF8F5]/95 backdrop-blur-md border-y border-stone-300 py-2 sm:py-2.5 px-4 sticky top-0 z-50 shadow-md">
       <div className="country-action-bar relative max-w-4xl mx-auto grid grid-cols-3 items-center gap-1 sm:gap-5">
-        <button type="button" onClick={()=>window.location.assign('/orchestral-music-1850-1950/')} className="min-h-[32px] w-[6.5rem] sm:w-[7rem] px-1 py-1 rounded font-serif text-xs sm:text-sm leading-tight font-bold tracking-wider uppercase transition-colors cursor-pointer inline-flex items-center justify-center whitespace-nowrap bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_6px_14px_-2px_rgba(28,25,23,0.26)] focus-visible:outline-2 focus-visible:outline-amber-800">MAIN INDEX</button>
+
 
 
 
@@ -83,11 +83,15 @@ export const TopNav: React.FC<TopNavProps> = ({
               aria-label="Country websites"
               className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-[360px] sm:w-[460px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-4 sm:p-5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-2 max-h-[70dvh] overflow-y-auto"
             >
+<div className="flex items-center gap-5 border-b border-stone-300 pb-3 mb-2 font-serif text-lg text-amber-900">
+<a role="menuitem" href="/orchestral-music-1850-1950/" onClick={()=>setIsMenuOpen(false)} className="hover:underline underline-offset-4">HOME PAGE</a>
+<button role="menuitem" type="button" onClick={()=>{setIsMenuOpen(false);onTabChange('contact');}} className="hover:underline underline-offset-4 cursor-pointer">CONTACT</button>
+</div>
 <CountryMenuLinks onSelect={()=>setIsMenuOpen(false)}/>
 </div>
           )}
         </div>
-      <button type="button" onClick={()=>{setIsMenuOpen(false);onTabChange('contact');}} className="min-h-[32px] w-[6.5rem] sm:w-[7rem] px-1 py-1 rounded font-serif text-xs sm:text-sm leading-tight font-bold tracking-wider uppercase transition-colors cursor-pointer bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_6px_14px_-2px_rgba(28,25,23,0.26)] focus-visible:outline-2 focus-visible:outline-amber-800">CONTACT</button>
+
       </div>
     </nav>
   );
