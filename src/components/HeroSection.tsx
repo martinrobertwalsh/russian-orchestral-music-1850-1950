@@ -25,16 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <>
-      <section id="site-hero" className="relative w-full aspect-[2170/250] min-h-[5rem] sm:min-h-0 bg-[#FAF8F5]">
-        <div className="pointer-events-none absolute inset-y-0 left-[0.7%] right-[0.7%] text-center" style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}}>
-          <h1 style={{textShadow:"0 2px 3px rgba(35,25,15,.35), 0 5px 10px rgba(35,25,15,.18)"}} className="absolute inset-x-0 top-[10%] h-[45%] flex items-center justify-center text-[clamp(1rem,4.1vw,6rem)] font-bold leading-none text-[#171310] whitespace-nowrap">
-            <span className="sr-only">Russia </span>1850–1950
-          </h1>
-          <p style={{fontFamily:"'Cormorant Garamond', Georgia, serif"}} className="absolute inset-x-0 top-[55%] h-[30%] flex items-center justify-center text-[clamp(0.65rem,2.64vw,3.5rem)] leading-none text-[#4C2919]">
-            Forgotten orchestral music
-          </p>
-        </div>
-      </section>
+      <div id="site-hero" aria-hidden="true" />
 
       {/* Sticky Top Navigation Bar: HOME + MENU dropdown */}
       <TopNav
