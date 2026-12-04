@@ -528,3 +528,17 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     font-size: 1.125rem;
   }
 }
+
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-bar {
+  grid-template-columns: minmax(0, 1fr);
+}
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-tabs {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-name {
+  grid-column: 1 / -1;
+  margin-top: .125rem;
+  text-align: center;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
