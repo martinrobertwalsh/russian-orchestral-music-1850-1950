@@ -694,4 +694,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 [aria-label="Music collection"] article .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
   font-size: 13px !important;
   font-weight: 400 !important;
+  padding-inline: 10px !important;
 }
