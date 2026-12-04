@@ -1,3 +1,4 @@
+import {rememberComposerVisit} from '../utils/composerHistory';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {useSharedComposer} from '../utils/shareNavigation';
 import {carouselPortrait} from '../utils/carouselPortrait';
@@ -43,7 +44,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Full Works Composers (A–Z)',
 }) => {
-  const selectCard=(id:string)=>{try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
+  const selectCard=(id:string)=>{if(onSelectCard)rememberComposerVisit(id);try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
   useSharedComposer(cards,selectCard);
 
   const openComposer = (id: string) => {
