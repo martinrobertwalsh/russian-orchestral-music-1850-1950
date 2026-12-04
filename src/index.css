@@ -667,7 +667,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   margin-block: 1rem .5rem;
 }
 .recording-biography-content h1 {
-  font-size: 1.875rem;
+  font-size: 1.6875rem;
   margin-block: 0 1rem;
 }
 @media (min-width: 640px) {
