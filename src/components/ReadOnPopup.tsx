@@ -1,3 +1,4 @@
+import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {useRecordingControlsAlignment} from '../utils/useRecordingControlsAlignment';
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
 import {withoutSymphonyKeysInText} from '../utils/symphonyTitleText';
@@ -88,8 +89,23 @@ export function splitRecordingReading(children:React.ReactNode){
  return {biography,works,overlays};
 }
 
+
+/** Keep the shared context heading separate from the original work notes. */
+function contextNotes(children:React.ReactNode,title:string):React.ReactNode {
+ const normal=(text:string)=>withoutSymphonyKey(text).replace(/\([^()]*\)/g,'').replace(/\bOp(?:us)?\.?\s*\d+[a-z]?/gi,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
+ const visit=(nodes:React.ReactNode):React.ReactNode=>React.Children.map(nodes,node=>{
+  if(!React.isValidElement<{children?:React.ReactNode}>(node))return node;
+  if(typeof node.type==='string'&&/^h[1-6]$/.test(node.type)){
+   const text=textOf(node.props.children).trim();
+   if(/^(?:(?:work )?(?:notes|overview)|context)$/i.test(text)||(title&&normal(text)===normal(title)))return null;
+  }
+  return node.props.children===undefined?node:React.cloneElement(node,{},visit(node.props.children));
+ });
+ return visit(withoutLinks(children,true));
+}
+
 export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
- const showOverview=label==='CONTEXT'&&!!movements?.length&&React.Children.toArray(children).length>0
+ const showOverview=label==='CONTEXT'&&React.Children.toArray(children).length>0
   && textOf(children).trim()!==noWorkNotesMessage;
  const [open,setOpen]=useState(false);
  const [contextWork,setContextWork]=useState('');
@@ -121,7 +137,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
     if(label==='CONTEXT'){
      const headings=Array.from(trigger.current?.closest('article')?.querySelectorAll<HTMLElement>('.player-work-title')??[]);
      const heading=headings.reverse().find(item=>trigger.current&&Boolean(item.compareDocumentPosition(trigger.current)&Node.DOCUMENT_POSITION_FOLLOWING));
-     setContextWork(heading?.dataset.contextWork??'');
+     setContextWork(heading?.dataset.contextWork??heading?.textContent?.trim()??'');
     }
     setOpen(true);
    }} className="recording-reading-button">{label.toUpperCase()}</button>
@@ -133,7 +149,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
       <button type="button" aria-label={'Close '+label} onClick={close} className="cursor-pointer"><X className="w-7 h-7"/></button>
      </div>
      <div data-overview-promoted={showOverview||undefined} className={`recording-reading-content ${label==='CONTEXT'?'recording-context-content px-4 pt-0 pb-4 sm:px-6 sm:pb-6':'recording-biography-content p-4 sm:p-6'}`}>
-      {contextWork&&<h3 data-symphony-context-title={/^(?:Symphony|Symphonies|Sinfonie|Sinfonia)\b/i.test(contextWork)||undefined} className="mb-3 font-serif text-xl font-semibold">{contextWork}</h3>}
+      {contextWork&&<h3 data-symphony-context-title={/^(?:Symphony|Symphonies|Sinfonie|Sinfonia)\b/i.test(contextWork)||undefined} className="recording-context-work-title">{contextWork}</h3>}
       {!!movements?.length&&<ul aria-label="Movements" className="mb-6 space-y-1 font-serif text-lg text-black">
        {movements.map((movement,index)=>(
         <li key={index} className="grid grid-cols-[4.25em_minmax(0,1fr)]">
@@ -142,8 +158,8 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
         </li>
        ))}
       </ul>}
-      {showOverview&&<h3 className="mb-3 font-serif text-xl font-bold text-amber-900 sm:text-2xl">Work notes</h3>}
-      {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{withoutLinks(children,showOverview)}</div></InAboutPopup.Provider>:withoutSymphonyKeysInText(children)}
+      {showOverview&&<h3 className="recording-context-notes-title">Work notes</h3>}
+      {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{contextNotes(children,contextWork)}</div></InAboutPopup.Provider>:withoutSymphonyKeysInText(children)}
      </div>
     </div>
    </div>,document.body)}
