@@ -138,9 +138,7 @@ const LegacyYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
   return (
     <div id={`${iframeId}-container`} className={`archive-audio-work-first ${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
-      <button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>
-
-      <PlayerHeading title={title} caption={caption} workFirst/>
+      <PlayerHeading title={title} caption={caption} workFirst composerBlockControl={<button type="button" aria-label="Composer index" title="Composer index" onClick={returnToList} className="player-composer-return inline-flex items-center justify-start gap-5 text-black hover:text-black font-serif cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>}/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
       <div className="rounded-lg border border-[#b08a36] bg-white p-3">

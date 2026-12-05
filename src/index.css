@@ -834,3 +834,70 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Waveform changes follow movement boundaries and movement-button seeks. */
 .movement-waveform-pattern{transition:opacity 350ms ease-in-out}
 @media(prefers-reduced-motion:reduce){.movement-waveform-pattern{transition:none}}
+
+
+/* Composer frame and full-width white spacing between recording panels. */
+#root [aria-label="Music collection"] article:has(.archive-audio-work-first) > .max-w-4xl {
+  --recording-panel-gutter: 1rem;
+  display: flow-root;
+  overflow: clip;
+  padding: 1rem var(--recording-panel-gutter) .5rem;
+}
+
+#root [aria-label="Music collection"] article .archive-audio-work-first {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+#root [aria-label="Music collection"] .archive-audio-work-first .player-details-work-first {
+  padding-inline: 0 !important;
+}
+
+.archive-audio-heading-block {
+  position: relative;
+  min-height: 2.875rem;
+  margin-bottom: 2rem;
+  padding: .5rem .625rem;
+  border: 1px solid #d6c6a7;
+  border-radius: .375rem;
+  background: #faf8f5;
+}
+
+.archive-audio-heading-block .player-composer-name {
+  padding-inline-end: 2rem;
+}
+
+.archive-audio-work-first .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
+  top: .375rem;
+  right: .375rem;
+  margin: 0 !important;
+}
+
+.archive-audio-heading-block::after,
+.archive-audio-work-first ~ .archive-audio-work-first::before {
+  content: "";
+  position: absolute;
+  inset-inline: calc(-1 * var(--recording-panel-gutter) - 2px);
+  height: 1rem;
+  background: #fff;
+  pointer-events: none;
+}
+
+.archive-audio-heading-block::after {
+  top: calc(100% + 1rem + 1px);
+}
+
+.archive-audio-work-first ~ .archive-audio-work-first {
+  margin-top: 1.75rem !important;
+  padding-top: .5rem;
+}
+
+.archive-audio-work-first ~ .archive-audio-work-first::before {
+  top: -1rem;
+}
+
+#root [aria-label="Music collection"] .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
+  text-transform: none !important;
+}

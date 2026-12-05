@@ -31,9 +31,9 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  const movementWaveforms=(audioWaveforms as Record<string,{movements?:MovementWaveform[]}>)[src.split('?')[0]]?.movements;
  const waveformPeaks=visualizerPeaks.length?visualizerPeaks:(audioWaveforms as Record<string,{peaks:number[]}>)[src.split('?')[0]]?.peaks??[];
  const label=withoutSymphonyKey(audioLabel??title.replace(/^.*? — /,'').replace(/\s*\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)\s*$/i,''));
+ const returnButton=showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>;
  return <div ref={root} id={id} className={`archive-audio-player archive-audio-work-first w-full max-w-md text-left ${className}`}>
-  {showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>}
-  <PlayerHeading title={title} source={src} workFirst/>
+  <PlayerHeading title={title} source={src} workFirst composerBlockControl={returnButton}/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
    <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
     <span className="font-serif text-base leading-5 tracking-wider text-amber-900">{sample?'SAMPLE AUDIO REALISATION':'FULL AUDIO REALISATION'} <span aria-hidden="true">♫</span></span>
