@@ -820,3 +820,10 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   padding:6px 10px!important;
   min-height:28px!important;
 }
+
+/* Slightly larger reading labels, flush with the recording's left edge. */
+#root [aria-label="Music collection"] article .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button),
+#root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button) {
+  font-size:15px!important;
+  padding-left:0!important;
+}

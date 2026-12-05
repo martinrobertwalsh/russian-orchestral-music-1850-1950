@@ -13,7 +13,9 @@ export function useRecordingControlsAlignment(){
    const bounds=player.getBoundingClientRect(),parent=links.parentElement.getBoundingClientRect();
    if(!bounds.width)return;
    links.style.width=bounds.width+'px';
-   links.style.marginLeft=Math.max(0,bounds.left-parent.left)+'px';links.style.marginRight='0';
+   const parentStyle=getComputedStyle(links.parentElement);
+   const contentLeft=parent.left+parseFloat(parentStyle.paddingLeft||'0')+parseFloat(parentStyle.borderLeftWidth||'0');
+   links.style.marginLeft=Math.max(0,bounds.left-contentLeft)+'px';links.style.marginRight='0';
   };
   const observer=new ResizeObserver(align);observer.observe(links.parentElement!);
   article.querySelectorAll('.archive-audio-work-first').forEach(player=>observer.observe(player));
