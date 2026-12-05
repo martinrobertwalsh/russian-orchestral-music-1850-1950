@@ -825,5 +825,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root [aria-label="Music collection"] article .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button),
 #root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button) {
   font-size:15px!important;
-  padding-left:0!important;
+  padding-left:10px!important;
 }
