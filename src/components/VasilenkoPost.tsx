@@ -18,6 +18,6 @@ export function VasilenkoPost({onBack}:{onBack:()=>void}){
  <p><strong>Symphony No. 1</strong> belongs to Vasilenko’s early orchestral output. Written in 1904–1906, it draws on the old Russian chant tradition he studied with Stepan Smolensky. It reflects a strand of his work rooted in Russian musical history, before his later exploration of musical cultures further afield.</p>
  <p>This recording presents a sample from the symphony, realised from the score using Sibelius and NotePerformer. It is an excerpt rather than the complete work.</p>
  </section>
- <ScoreSnippetTrigger src={import.meta.env.BASE_URL+'assets/vasilenko-symphony-1-snippet.png'} alt="Score excerpt from Vasilenko’s First Symphony, marked Allegro con brio" modalTitle="Symphony No. 1 (1906)" modalSubtitle="Score excerpt — Allegro con brio"/>
+ <ScoreSnippetTrigger src={import.meta.env.BASE_URL+'assets/vasilenko-symphony-1-opening-page.webp'} alt="Opening score page of Vasilenko’s First Symphony, marked Molto sostenuto" modalTitle="Symphony No. 1 (1906)" modalSubtitle="Opening score page — Molto sostenuto"/>
  </ReadOnPopup></div></article>;
 }
