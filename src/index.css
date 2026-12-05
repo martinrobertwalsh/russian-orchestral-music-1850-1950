@@ -827,3 +827,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   font-size:15px!important;
   padding-left:10px!important;
 }
+
+/* Fine black and gold edging for the country menu. */
+[role='menu'][aria-label='Country websites'],dialog[aria-labelledby='country-menu-title']{border:1px solid #211c15!important;outline:1px solid #b89a53;outline-offset:-4px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
