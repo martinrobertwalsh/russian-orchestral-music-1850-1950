@@ -829,4 +829,4 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 }
 
 /* Fine black and gold edging for the country menu. */
-[role='menu'][aria-label='Country websites'],dialog[aria-labelledby='country-menu-title']{border:2px solid #211c15!important;outline:2px solid #ad8734;outline-offset:-6px;box-shadow:0 0 0 1px #c9aa62,0 16px 40px rgba(0,0,0,.4)}
+[role='menu'][aria-label='Country websites'],dialog[aria-labelledby='country-menu-title']{border:3px solid #17130d!important;outline:3px solid #ac8128;outline-offset:-9px;box-shadow:0 0 0 2px #d3b364,0 16px 40px rgba(0,0,0,.45)}
