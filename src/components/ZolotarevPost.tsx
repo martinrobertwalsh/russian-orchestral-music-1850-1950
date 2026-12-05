@@ -1,4 +1,5 @@
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
+import {ConservatoryPhotoLink} from './ConservatoryPhotoLink';
 import React from 'react';
 import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import {ReadOnPopup} from './ReadOnPopup';
@@ -12,7 +13,7 @@ export function ZolotarevPost({onBack}:{onBack:()=>void}) {
       <ReadOnPopup id="zolotarev">
         <h1 className="font-serif text-3xl mb-4">Vasily Zolotarev (1872–1964)</h1>
         <div className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
-          <p>Vasily Andreyevich Zolotarev was born in Taganrog and received his early musical training at the Imperial Court Chapel in St Petersburg. He studied composition with Mily Balakirev and then with Nikolai Rimsky-Korsakov at the St Petersburg Conservatory, graduating in 1900. His graduation cantata, <em>Paradise and the Peri</em>, earned him the Rubinstein Prize.</p>
+          <p>Vasily Andreyevich Zolotarev was born in Taganrog and received his early musical training at the Imperial Court Chapel in St Petersburg. He studied composition with Mily Balakirev and then with Nikolai Rimsky-Korsakov at the <ConservatoryPhotoLink/>, graduating in 1900. His graduation cantata, <em>Paradise and the Peri</em>, earned him the Rubinstein Prize.</p>
           <p>Teaching took him from the Moscow Conservatory to posts in Krasnodar, Odesa and Kyiv. He taught composition at the Minsk Conservatory from 1933 to 1941, where his pupils included Mieczysław Weinberg. Zolotarev died in Moscow in 1964.</p>
           <p>His music ranges from symphonies and string quartets to songs and works for the stage, including the opera <em>The Decembrists</em> and the ballet <em>Prince Lake</em>. While working in Ukraine he also arranged Ukrainian folk songs and wrote a cantata based on texts by Taras Shevchenko.</p>
         </div>
