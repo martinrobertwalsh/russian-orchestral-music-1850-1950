@@ -66,7 +66,7 @@ export function splitRecordingReading(children:React.ReactNode){
   if(node.type===ScoreSnippetTrigger||(node.type==='button'&&/score\s+snippet/i.test(textOf(props.children)))||/score\s+snippet/i.test(props.buttonLabel??'')){
    const snippets=workAt(recording).snippets;
    const snippet=node.type==='button'
-    ?React.cloneElement(node,{},<><span className="shrink-0 text-base leading-none" aria-hidden="true">♫</span><span>Score snippet</span></>)
+    ?React.cloneElement(node,{},<><span className="shrink-0 text-base leading-none" aria-hidden="true">♫</span><span>Score snippets</span></>)
     :node;
    snippets.push(<div key={snippets.length} className="recording-snippet-control">{snippet}</div>);
    return null;
