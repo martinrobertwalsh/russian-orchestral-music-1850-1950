@@ -11,12 +11,12 @@ export function useReadingButtonLabel(trigger:RefObject<HTMLButtonElement|null>,
     const headings=Array.from(article.querySelectorAll<HTMLElement>('.player-work-title'));
     const heading=headings.reverse().find(node=>Boolean(node.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING));
     const work=withoutDates(heading?.textContent??'');
-    if(work)setLabel(`${work}: Context and reviews`.toLocaleUpperCase('en-GB'));
+    if(work)setLabel(`${work}: Context and reviews`);
    }else{
     const composer=withoutDates(article.querySelector('.player-composer-name')?.textContent??'');
     const words=composer.split(/\s+/);let surname=words.at(-1)??'';
     if(/^(?:de|van|von|brandts)$/i.test(words.at(-2)??''))surname=words.slice(-2).join(' ');
-    if(surname)setLabel(`${surname}: Brief biography`.toLocaleUpperCase('en-GB'));
+    if(surname)setLabel(`${surname}: Brief biography`);
    }
   };
   const observer=new MutationObserver(changes=>{
