@@ -25,8 +25,8 @@ export function ZolotarevPost({onBack}:{onBack:()=>void}) {
           <p>The quiet opening builds its sonority in layers. The horns sustain a soft foundation while the bassoons and clarinets enter with short, staggered phrases. The upper woodwinds and heavier brass have rests on the opening page, leaving the darker colours of the orchestra exposed.</p>
         </section>
         <ScoreSnippetTrigger
-          src={import.meta.env.BASE_URL+'assets/zolotarev-ouverture-fantasie-opening.png'}
-          alt="Opening score page of Ouverture Fantasie, marked Largo"
+          src={import.meta.env.BASE_URL+'assets/zolotarev-ouverture-fantasie-opening.png?v=2'}
+          alt="Opening two-page score spread of Ouverture Fantasie, marked Largo"
           modalTitle="Ouverture Fantasie (1907)"
           modalSubtitle="Score excerpt"
         />
