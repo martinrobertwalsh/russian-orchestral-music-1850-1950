@@ -32,7 +32,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   <PlayerHeading title={title} source={src} workFirst/>
   <div className="rounded-lg border border-[#b08a36] bg-white p-3">
    <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
-    <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION <span aria-hidden="true">♫</span></span>
+    <span className="font-serif text-base leading-5 tracking-wider text-amber-900">{sample?'SAMPLE AUDIO REALISATION':'FULL AUDIO REAL'} <span aria-hidden="true">♫</span></span>
 
     {showBack&&<ComposerShareLink/>}
    </div>
