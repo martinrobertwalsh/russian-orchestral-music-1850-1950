@@ -1,3 +1,4 @@
+import {useReadingButtonLabel} from '../utils/useReadingButtonLabel';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {useRecordingControlsAlignment} from '../utils/useRecordingControlsAlignment';
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
@@ -112,6 +113,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  const title=useId();
+ const automaticLabel=useReadingButtonLabel(trigger,label);
  const close=()=>{setOpen(false);if(label==='Biography')returnToPlayerArrow(trigger.current);};
  useEffect(()=>{
   if(!open)return;
@@ -140,7 +142,7 @@ export function ReadingButton({label,children,movements}:{label:'CONTEXT'|'Biogr
      setContextWork(heading?.dataset.contextWork??heading?.textContent?.trim()??'');
     }
     setOpen(true);
-   }} className="recording-reading-button">{label.toUpperCase()}</button>
+   }} className="recording-reading-button">{automaticLabel||label.toUpperCase()}</button>
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
