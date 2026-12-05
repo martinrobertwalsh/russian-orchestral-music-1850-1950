@@ -39,7 +39,7 @@ export const ScoreSnippetTrigger: React.FC<ScoreSnippetTriggerProps> = ({
         title={modalTitle}
       >
         <span className="shrink-0 text-base leading-none" aria-hidden="true">♫</span>
-        <span>Snippet</span>
+        <span>Score snippet</span>
       </button>
 
       {isOpen && (
