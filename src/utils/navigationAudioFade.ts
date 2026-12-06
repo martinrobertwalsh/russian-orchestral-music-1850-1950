@@ -6,6 +6,8 @@ let replaying=false,pending=false;let cancellations:Array<()=>void>=[];
 function navigationTarget(target:EventTarget|null):HTMLElement|null{
  if(!(target instanceof Element))return null;
  const element=target.closest<HTMLElement>('button,a[href]');if(!element)return null;
+ // Reading/image popups and the menu stay within the current composer.
+ if(element.hasAttribute('aria-haspopup')||element.dataset.menuPopup==='welcome')return null;
  if(element.matches('a')){
   const link=element as HTMLAnchorElement;
   if(link.target==='_blank'||link.hasAttribute('download'))return null;
@@ -13,8 +15,9 @@ function navigationTarget(target:EventTarget|null):HTMLElement|null{
   if(destination.origin===window.location.origin&&destination.pathname===window.location.pathname&&destination.search===window.location.search)return null;
   return element;
  }
- if(element.getAttribute('aria-haspopup')==='menu')return null;
- if(element.closest('nav,[aria-label="Choose collection"]'))return element;
+ // Only explicit collection navigation leaves the composer.
+ if(element.closest('[aria-label="Choose collection"]'))return element;
+ if(element.dataset.menuPopup==='contact')return element;
  if(element.getAttribute('aria-label')==='Composer index')return element;
  if(/^back to (?:list|.*cards)$/i.test(element.textContent?.trim()??''))return element;
  return null;

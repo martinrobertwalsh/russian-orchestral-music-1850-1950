@@ -92,76 +92,9 @@ export function pauseOtherAudios(except?: HTMLAudioElement | HTMLIFrameElement |
     });
 }
 
-/**
- * Seeks an HTMLAudioElement to `seconds` and smoothly fades the audio volume in
- * once playback actually commences at the new timestamp (preventing abrupt cuts
- * even if the browser briefly buffers after seeking).
- */
-export function seekWithFadeIn(
-  audio: HTMLAudioElement | null,
-  seconds: number,
-  fadeDurationMs = 2400
-): void {
-  if (!audio) return;
-
-  pauseOtherAudios(audio);
-
-  const targetVolume = getTargetVolume(audio);
-  cancelAudioFade(audio, false);
-
-  audio.dataset.userVolume = String(targetVolume);
-  audio.dataset.fading = 'true';
-  audio.volume = 0;
-  applySeekSafely(audio, seconds);
-
-  const playPromise = audio.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      cancelAudioFade(audio, true);
-    });
-  }
-
-  if (targetVolume === 0 || audio.muted) {
-    cancelAudioFade(audio, true);
-    return;
-  }
-
-  const initiatedAt = performance.now();
-  let fadeStartedAt: number | null = null;
-
-  const intervalId = window.setInterval(() => {
-    const now = performance.now();
-
-    // If playback was paused or blocked after initiation, abort cleanly
-    if (audio.paused && now - initiatedAt > 500) {
-      cancelAudioFade(audio, true);
-      return;
-    }
-
-    // Wait until the browser finishes seeking/buffering at the target timestamp
-    if (fadeStartedAt === null) {
-      const isReadyAndPlaying = !audio.paused && !audio.seeking && audio.readyState >= 3;
-      const timedOutWaiting = !audio.paused && now - initiatedAt > 2500;
-      if (isReadyAndPlaying || timedOutWaiting) {
-        fadeStartedAt = now;
-      } else {
-        audio.volume = 0;
-        return;
-      }
-    }
-
-    const elapsed = now - fadeStartedAt;
-    const progress = Math.min(1, elapsed / fadeDurationMs);
-    // Smooth perceptual curve (gentle emergence rising to full target volume)
-    const eased = Math.pow(progress, 1.5);
-    audio.volume = Math.max(0, Math.min(1, targetVolume * eased));
-
-    if (progress >= 1) {
-      cancelAudioFade(audio, true);
-    }
-  }, 30);
-
-  activeFades.set(audio, { intervalId, targetVolume });
+/** Keep timestamp and movement changes immediate; music only fades on composer exit. */
+export function seekWithFadeIn(audio:HTMLAudioElement|null,seconds:number,_fadeDurationMs=2400):void {
+  seekDirect(audio,seconds);
 }
 
 /**
