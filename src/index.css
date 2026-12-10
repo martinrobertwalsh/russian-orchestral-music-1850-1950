@@ -901,3 +901,27 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root [aria-label="Music collection"] .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
   text-transform: none !important;
 }
+
+/* Approved compact composer heading: aligned name, light rounded panel and white return control. */
+#root [aria-label="Music collection"] article .archive-audio-heading-block {
+  background: transparent;
+  border: 0;
+  padding-inline-start: 0;
+  border-radius: .375rem;
+  box-shadow: none;
+  isolation: isolate;
+}
+#root [aria-label="Music collection"] article .archive-audio-heading-block::before {
+  content: "";
+  position: absolute;
+  inset: -.375rem calc(-1 * var(--recording-panel-gutter, 1rem));
+  z-index: -1;
+  border-radius: .875rem;
+  background: #f7f2e7;
+}
+#root [aria-label="Music collection"] article:has(.archive-audio-work-first) > .max-w-4xl {
+  background: linear-gradient(to bottom, transparent 0 6rem, #f7f2e7 6rem);
+}
+#root [aria-label="Music collection"] article .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
+  background: #fff;
+}
