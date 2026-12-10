@@ -8,7 +8,7 @@ const countries=[
     "sample": 10
   },
   {
-    "name": "Britain",
+    "name": "Great Britain",
     "repository": "british-composers-orchestral-music-1850-1950",
     "flag": "gb",
     "complete": 13,
