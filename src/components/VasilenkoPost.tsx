@@ -13,7 +13,7 @@ export function VasilenkoPost({onBack}:{onBack:()=>void}){
  <p>Sergei Nikiforovich Vasilenko was a Russian composer, conductor and teacher, born in Moscow in 1872. He studied law before completing his musical training at the Moscow Conservatory in 1901, where his teachers included Sergei Taneyev, Mikhail Ippolitov-Ivanov and Vasily Safonov.</p>
  <p>After conducting in Moscow’s private opera, he taught composition and orchestration at the Conservatory from 1906, with an interruption during the Second World War. His public Historical Concerts, organised between 1907 and 1917, reflected his interest in making music accessible to a wider audience. He died in Moscow in 1956.</p>
  </div>
- <section data-work-about={0} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
+ <section data-work-about={0} data-work-context-title="Symphony No. 1 (1906)" data-work-movements={["Molto sostenuto"]} data-work-context-intro="Sample: opening of the first movement." className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
  <h3 className="font-serif text-3xl font-semibold">Symphony No. 1 (1906)</h3>
  <p><strong>Symphony No. 1</strong> belongs to Vasilenko’s early orchestral output. Written in 1904–1906, it draws on the old Russian chant tradition he studied with Stepan Smolensky. It reflects a strand of his work rooted in Russian musical history, before his later exploration of musical cultures further afield.</p>
  </section>
