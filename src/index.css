@@ -925,3 +925,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root [aria-label="Music collection"] article .archive-audio-heading-block button.player-composer-return[aria-label="Composer index"] {
   background: #fff;
 }
+
+/* Biography links share the same bold emphasis across country sites. */
+.recording-biography-content a { font-weight: 700 !important; }
