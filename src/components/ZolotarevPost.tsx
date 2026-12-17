@@ -1,15 +1,15 @@
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
 import {ConservatoryPhotoLink} from './ConservatoryPhotoLink';
 import React from 'react';
-import {ZolotarevYouTubePlayer} from './ZolotarevYouTubePlayer';
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import {ReadOnPopup} from './ReadOnPopup';
-
+import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
 export function ZolotarevPost({onBack}:{onBack:()=>void}) {
-
+  const player = useArchiveWorkPlayer();
   return <article id="zolotarev-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-4xl mx-auto">
-      <ZolotarevYouTubePlayer/>
+      <ArchiveAudioPlayer title="Ouverture Fantasie (1907)" src="https://archive.org/download/zolotarev-ouverture-fantasie/Zolotarev%20Ouverture%20Fantasie.mp3" audioRef={player.audioRef} id="zolotarev-ouverture-fantasie-audio-player" showBack/>
       <ReadOnPopup id="zolotarev">
         <h1 className="font-serif text-3xl mb-4">Vasily Zolotarev (1872–1964)</h1>
         <div className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">

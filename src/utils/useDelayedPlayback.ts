@@ -16,8 +16,9 @@ export function useDelayedPlayback(controller:PlaybackController):YouTubeWorkPla
  },[cancel]);
  const schedule=useCallback((start:(player:PlaybackController)=>void,seconds?:number)=>{
   cancel();if(latest.current.isPlaying||latest.current.isBuffering)latest.current.pause();pauseOtherAudios(latest.current.iframeRef.current);setWaiting(true);
-  // Keep the command in the original click/tap handler on every device.
-  setWaiting(false);start(latest.current);
+  // Phone browsers may reject playback if it is deferred beyond the tap handler.
+  if(typeof window.matchMedia==='function'&&window.matchMedia('(pointer: coarse)').matches){setWaiting(false);start(latest.current);return;}
+  timer.current=window.setTimeout(()=>{timer.current=null;setWaiting(false);start(latest.current);},500);
  },[cancel]);
  const play=useCallback(()=>schedule(player=>player.play()),[schedule]);
  const pause=useCallback(()=>{cancel();latest.current.pause();},[cancel]);
