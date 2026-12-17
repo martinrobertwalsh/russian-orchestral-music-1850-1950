@@ -264,7 +264,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
           }`}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {cards.map((article) => {
+          {cards.map((article, cardIndex) => {
             const isToFollow = article.category === 'to-follow';
             return (
               <article
@@ -300,7 +300,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     {article.image ? (
                       <img
                         src={carouselPortrait(article.image)}
-                        loading="lazy" decoding="async" width={176} height={235}
+                        loading={cardIndex < 2 ? "eager" : "lazy"} fetchPriority={cardIndex === 0 ? "high" : "auto"} decoding="async" width={176} height={235}
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
                         className={`w-full h-full object-cover object-top filter grayscale contrast-105 pointer-events-none ${
