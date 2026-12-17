@@ -1,12 +1,12 @@
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
 import React from 'react';
-import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
+import {SkinnedYouTubePlayer} from './SkinnedYouTubePlayer';
 import {ReadOnPopup} from './ReadOnPopup';
-import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
+
 export function VasilenkoPost({onBack}:{onBack:()=>void}){
- const player=useArchiveWorkPlayer();
+
  return <article id="vasilenko-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8"><div className="max-w-4xl mx-auto">
- <ArchiveAudioPlayer title="Symphony No. 1 (1906)" src="https://archive.org/download/vasilenko-symphony-no-1-sample/Vasilenko%20Symphony%20No%201%20sample.mp3?v=4m15-fade3" audioRef={player.audioRef} id="vasilenko-symphony-1-sample-player" showBack sample/>
+ <SkinnedYouTubePlayer videoId="F3Q48IOON7Q" title="Symphony No. 1 (1906)" composerId="vasilenko" id="vasilenko-symphony-1-sample-player" waveformSource="https://archive.org/download/vasilenko-symphony-no-1-sample/Vasilenko%20Symphony%20No%201%20sample.mp3" fallbackDuration={255} sample/>
  <ReadOnPopup id="vasilenko">
  <h1 className="font-serif text-3xl mb-4">Sergei Vasilenko (1872–1956)</h1>
  <div className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
