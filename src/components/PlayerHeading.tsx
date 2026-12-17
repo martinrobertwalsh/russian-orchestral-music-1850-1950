@@ -48,7 +48,7 @@ export function PlayerHeading({title,caption,source='',workFirst=false,composerB
   const composerHeading=showComposer&&(details.name||details.dates)&&<div className="player-composer-name" role={workFirst?undefined:'heading'} aria-level={workFirst?undefined:1}>{details.name}{!workFirst&&details.dates&&<> <span className="player-composer-dates">({details.dates})</span></>}</div>;
   const workLabel=withoutSymphonyKey(details.work);
   const lastWordStart=workLabel.lastIndexOf(" ")+1;
-  const workHeading=<div className="player-work-title" data-context-work={contextWork} role="heading" aria-level={workFirst?1:2}>{details.date?<>{workLabel.slice(0,lastWordStart)}<span className="whitespace-nowrap">{workLabel.slice(lastWordStart)} ({details.date})</span></>:workLabel}</div>;
+  const workHeading=<div className="player-work-title" data-context-work={contextWork} role="heading" aria-level={workFirst?1:2}>{details.date?<>{workLabel.slice(0,lastWordStart)}<span className="whitespace-nowrap">{workLabel.slice(lastWordStart)} <span className="player-work-date" style={{fontSize:'0.75em'}}>({details.date})</span></span></>:workLabel}</div>;
   return <div ref={root} className={workFirst?'player-details player-details-work-first':'player-details'} aria-label="Recording details">
     {workFirst&&showComposer&&(composerHeading||composerBlockControl)?<div className="archive-audio-heading-block">{composerHeading}{composerBlockControl}</div>:composerHeading}{workHeading}
   </div>;
