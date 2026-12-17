@@ -207,8 +207,8 @@ article:has(h1) section[id$="-bio"]>div:first-child{margin-top:0.75rem!important
 article:has(h1) .flex-1.min-w-0.w-full.flex.flex-col{width:100%}
 
 /* Loading remains visible until the recording has played for two seconds. */
-@keyframes audio-loading-pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.audio-loading-label{animation:audio-loading-pulse 1.2s ease-in-out infinite}
+@keyframes audio-loading-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.audio-loading-label{animation:audio-loading-pulse 2.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.audio-loading-label{animation:none}}
 
 /* Consistent audio-link boxes that fit narrow screens. */

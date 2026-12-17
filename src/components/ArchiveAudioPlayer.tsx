@@ -48,7 +48,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
    <audio ref={audio} src={src} preload="metadata" controls aria-label={label} className={"block w-full h-[42px]"+(showLoading?' [@media(pointer:coarse)]:opacity-0 [@media(pointer:coarse)]:pointer-events-none':'')} onLoadStart={()=>setMetadataLoading(true)} onLoadedMetadata={()=>setMetadataLoading(false)} onCanPlay={()=>{setMetadataLoading(false);setLoading(false);}} onPlay={()=>{pauseOtherAudios(audio.current);setLoading((audio.current?.readyState??0)<3);}} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setMetadataLoading(false);setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {showLoading&&<div className="absolute inset-0 hidden [@media(pointer:coarse)]:flex items-center gap-3 rounded-full bg-[#f1f3f4] px-4 text-stone-800">
     <button type="button" aria-label={audio.current&&!audio.current.paused?'Pause':'Play'} onClick={()=>{if(audio.current&&!audio.current.paused)audio.current.pause();else start();}} className="shrink-0 p-1 cursor-pointer">{audio.current&&!audio.current.paused?<Pause size={18} fill="currentColor"/>:<Play size={18} fill="currentColor"/>}</button>
-    <span role="status" className="text-sm text-amber-900">Loading audio…</span>
+    <span role="status" className="audio-loading-label text-sm text-amber-900">Loading audio…</span>
    </div>}
    </div>
    {showLoading&&<p role="status" className="mt-2 text-xs text-amber-900 [@media(pointer:coarse)]:hidden">Loading audio…</p>}
