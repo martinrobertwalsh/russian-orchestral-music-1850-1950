@@ -1,4 +1,3 @@
-import {DirectYouTubePlayer} from './DirectYouTubePlayer';
 import React,{useEffect,useRef} from 'react';
 import {CornerDownLeft,Play,Pause,Volume2,VolumeX} from 'lucide-react';
 import {useYouTubeWorkPlayer} from '../utils/youtubePlayer';
@@ -25,9 +24,16 @@ export function SkinnedYouTubePlayer({videoId,title,composerId,id,waveformSource
     <svg className="movement-waveform-pattern" viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true">{peaks.map((peak,i)=>{const h=Math.max(2,peak*38);return <g key={i} fill={current/duration>i/peaks.length?'#a67c37':'#c8bda7'}><rect x={i*1000/peaks.length+2} y={40-h} width={1000/peaks.length-4} height={h} rx="1"/><rect x={i*1000/peaks.length+2} y="43" width={1000/peaks.length-4} height={Math.max(1,h*.2)} rx="1" opacity=".35"/></g>;})}</svg>
     <input type="range" aria-label="Seek using audio waveform" aria-valuetext={time(current)+' of '+time(duration)} min="0" max={duration} step="0.1" value={current} onChange={e=>player.seekDirectTo(Number(e.target.value))}/>
    </div>
+   <div className="flex items-center gap-2 h-[42px] rounded-full bg-[#f1f3f4] px-3 text-[#202124]" role="group" aria-label={title+' audio controls'}>
+    <button type="button" aria-label={player.isPlaying?'Pause':'Play'} onClick={player.togglePlay} className="shrink-0 cursor-pointer p-1">{player.isPlaying?<Pause size={18} fill="currentColor"/>:<Play size={18} fill="currentColor"/>}</button>
+    <span className="text-xs tabular-nums whitespace-nowrap">{time(current)} / {time(duration)}</span>
+    <input type="range" aria-label="Audio time scrubber" min="0" max={duration} step="0.1" value={current} onChange={e=>player.seekDirectTo(Number(e.target.value))} className="w-full min-w-0 accent-stone-700"/>
+    <button type="button" aria-label={player.isMuted?'Unmute':'Mute'} onClick={player.toggleMute} className="shrink-0 cursor-pointer p-1">{player.isMuted?<VolumeX size={18}/>:<Volume2 size={18}/>}</button>
+    <input type="range" aria-label="Volume" min="0" max="100" value={player.isMuted?0:player.volume} onChange={e=>player.setUserVolume(Number(e.target.value))} className="w-12 accent-stone-700"/>
+   </div>
    {(player.isBuffering||player.isLoading)&&<p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
-   {player.playbackError&&<p role="alert" className="mt-2 text-sm text-amber-900">{player.playbackError} <a href={"https://www.youtube.com/watch?v="+videoId} target="_blank" rel="noopener noreferrer" className="underline cursor-pointer">Open on YouTube</a></p>}
-   <DirectYouTubePlayer player={player} title={title}/>
+   {player.playbackError&&<p role="alert" className="mt-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline cursor-pointer">Retry</button></p>}
+   <div hidden><iframe ref={player.iframeRef} src={player.iframeSrc} onLoad={player.handleLoad} title={title+' recording'} allow="autoplay; encrypted-media"/></div>
   </div>
  </div>;
 }
