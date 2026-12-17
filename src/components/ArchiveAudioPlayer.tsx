@@ -5,7 +5,7 @@ import {CornerDownLeft,Play,Pause} from 'lucide-react';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
 import React,{useEffect,useRef,useState} from 'react';
-import {pauseOtherAudios} from '../utils/audioFade';
+import {pauseOtherAudios,seekDirect} from '../utils/audioFade';
 import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
@@ -33,6 +33,12 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
   element.play().catch(()=>{setLoading(false);setError('Playback could not start. Please try again.');});
  };
  const movementWaveforms=(audioWaveforms as Record<string,{movements?:MovementWaveform[]}>)[src.split('?')[0]]?.movements;
+ const hasMultipleMovements=movements.length>1||(movementWaveforms?.length??0)>1;
+ const playAll=()=>{
+  const element=audio.current;if(!element)return;
+  setError('');setLoading(element.readyState<3);
+  seekDirect(element,0);
+ };
  const waveformPeaks=visualizerPeaks.length?visualizerPeaks:(audioWaveforms as Record<string,{peaks:number[]}>)[src.split('?')[0]]?.peaks??[];
  const label=withoutSymphonyKey(audioLabel??title.replace(/^.*? — /,'').replace(/\s*\([^()]*(?:\b(?:18|19|20)\d{2}\b|undated)[^()]*\)\s*$/i,''));
  const returnButton=showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>;
@@ -55,6 +61,6 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
    {showLoading&&<p role="status" className="mt-2 text-xs text-amber-900 [@media(pointer:coarse)]:hidden">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
-  {movements.length>0&&<div className="recording-movement-buttons mt-4 flex flex-wrap justify-center gap-2">{movements.map(movement=><button key={movement.label} type="button" className="border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={()=>{if(audio.current){audio.current.currentTime=movement.time;start();}}}>{movement.label}</button>)}</div>}
+  {(movements.length>0||hasMultipleMovements)&&<div className="recording-movement-buttons mt-4 flex flex-wrap justify-center gap-2">{hasMultipleMovements&&<button type="button" className="recording-play-all border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={playAll} aria-label={`Play all movements of ${label}`} title="Play all movements from the beginning">PLAY ALL</button>}{movements.map(movement=><button key={movement.label} type="button" className="border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={()=>{if(audio.current){audio.current.currentTime=movement.time;start();}}}>{movement.label}</button>)}</div>}
  </div>;
 }
