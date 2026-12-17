@@ -1,6 +1,6 @@
 import audioWaveforms from '../data/audioWaveforms.json';
 import {AudioVisualizer,type MovementWaveform} from './AudioVisualizer';
-import {CornerDownLeft} from 'lucide-react';
+import {CornerDownLeft,Play,Pause} from 'lucide-react';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
 import React,{useEffect,useRef,useState} from 'react';
@@ -14,6 +14,9 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
  const [loading,setLoading]=useState(false),[error,setError]=useState('');
+ const [metadataLoading,setMetadataLoading]=useState(true);
+ useEffect(()=>{setMetadataLoading((audio.current?.readyState??0)<1);},[src,audio]);
+ const showLoading=metadataLoading||loading;
  useEffect(()=>{if(!loading)return;const timer=window.setTimeout(()=>{audio.current?.pause();setLoading(false);setError('Loading is taking too long. Please try again.');},20000);return()=>window.clearTimeout(timer);},[loading]);
  useEffect(()=>registerNavigationPlayer(()=>({
   isPlaying:!!audio.current&&!audio.current.paused,
@@ -41,8 +44,14 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
     {showBack&&<ComposerShareLink/>}
    </div>
    {visualizer&&waveformPeaks.length?<AudioVisualizer key={src} audioRef={audio} peaks={waveformPeaks} movements={movementWaveforms}/>:<div data-recording-kind={sample?'sample':'full'} className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{sample?'SAMPLE':'FULL WORK'}</div>}
-   <audio ref={audio} src={src} preload="metadata" controls aria-label={label} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
-   {loading&& <p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
+   <div className="relative h-[42px]">
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={label} className={"block w-full h-[42px]"+(showLoading?' [@media(pointer:coarse)]:opacity-0 [@media(pointer:coarse)]:pointer-events-none':'')} onLoadStart={()=>setMetadataLoading(true)} onLoadedMetadata={()=>setMetadataLoading(false)} onCanPlay={()=>{setMetadataLoading(false);setLoading(false);}} onPlay={()=>{pauseOtherAudios(audio.current);setLoading((audio.current?.readyState??0)<3);}} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setMetadataLoading(false);setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
+   {showLoading&&<div className="absolute inset-0 hidden [@media(pointer:coarse)]:flex items-center gap-3 rounded-full bg-[#f1f3f4] px-4 text-stone-800">
+    <button type="button" aria-label={audio.current&&!audio.current.paused?'Pause':'Play'} onClick={()=>{if(audio.current&&!audio.current.paused)audio.current.pause();else start();}} className="shrink-0 p-1 cursor-pointer">{audio.current&&!audio.current.paused?<Pause size={18} fill="currentColor"/>:<Play size={18} fill="currentColor"/>}</button>
+    <span role="status" className="text-sm text-amber-900">Loading audio…</span>
+   </div>}
+   </div>
+   {showLoading&&<p role="status" className="mt-2 text-xs text-amber-900 [@media(pointer:coarse)]:hidden">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
   {movements.length>0&&<div className="recording-movement-buttons mt-4 flex flex-wrap justify-center gap-2">{movements.map(movement=><button key={movement.label} type="button" className="border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={()=>{if(audio.current){audio.current.currentTime=movement.time;start();}}}>{movement.label}</button>)}</div>}
