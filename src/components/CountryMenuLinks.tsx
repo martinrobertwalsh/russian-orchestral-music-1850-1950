@@ -5,7 +5,7 @@ const countries=[
     "repository": "german-orchestral-music-1850-1950",
     "flag": "de",
     "complete": 25,
-    "sample": 10
+    "sample": 11
   },
   {
     "name": "Great Britain",
