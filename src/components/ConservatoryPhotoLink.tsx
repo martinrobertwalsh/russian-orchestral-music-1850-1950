@@ -4,7 +4,7 @@ import {X} from 'lucide-react';
 
 export function ConservatoryPhotoLink(){
  const dialog=useRef<HTMLDialogElement>(null);
- const src=import.meta.env.BASE_URL+'assets/st-petersburg-conservatory.png';
+ const src=import.meta.env.BASE_URL+'assets/st-petersburg-conservatory.webp';
  return <>
   <a href={src} aria-haspopup="dialog" onClick={event=>{event.preventDefault();dialog.current?.showModal();}} className="text-amber-900 underline underline-offset-4">St Petersburg Conservatory</a>
   {createPortal(<dialog ref={dialog} aria-labelledby="conservatory-photo-title" className="m-auto w-[min(90vw,38rem)] max-h-[90dvh] overflow-y-auto rounded-lg border border-[#bda77e] bg-[#FAF8F5] p-4 sm:p-5 shadow-2xl backdrop:bg-stone-950/80" onKeyDown={event=>event.stopPropagation()} onClick={event=>{if(event.target!==event.currentTarget)return;const r=event.currentTarget.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.current?.close();}}>
