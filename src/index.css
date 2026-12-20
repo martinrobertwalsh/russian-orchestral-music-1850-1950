@@ -189,9 +189,9 @@ button[aria-label='Composer index']{height:2rem!important;margin-bottom:0.125rem
 [data-country-menu] a{color:#493b29;border-color:rgba(164,137,91,.23)}
 [data-country-menu] a:hover,[data-country-menu] a:focus-visible{background-color:#e8d9ba;color:#694b1c}
 
-/* Menu hover changes colour without moving or resizing text. */
-[data-country-menu] a{transition:background-color 180ms ease,color 180ms ease}
-[data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:none}
+/* Subtle menu lift with colour feedback. */
+[data-country-menu] a{transition:transform 180ms ease,background-color 180ms ease,color 180ms ease;transform-origin:center}
+[data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:scale(1.015)}
 @media(prefers-reduced-motion:reduce){[data-country-menu] a{transition:none}}
 
 /* Larger popup close crosses with comfortable click targets. */
