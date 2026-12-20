@@ -189,9 +189,9 @@ button[aria-label='Composer index']{height:2rem!important;margin-bottom:0.125rem
 [data-country-menu] a{color:#493b29;border-color:rgba(164,137,91,.23)}
 [data-country-menu] a:hover,[data-country-menu] a:focus-visible{background-color:#e8d9ba;color:#694b1c}
 
-/* Gentle enlargement of menu rows without changing column layout. */
-[data-country-menu] a{transition:transform 180ms ease,background-color 180ms ease,color 180ms ease;transform-origin:center}
-[data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:scale(1.035)}
+/* Menu hover changes colour without moving or resizing text. */
+[data-country-menu] a{transition:background-color 180ms ease,color 180ms ease}
+[data-country-menu] a:hover,[data-country-menu] a:focus-visible{transform:none}
 @media(prefers-reduced-motion:reduce){[data-country-menu] a{transition:none}}
 
 /* Larger popup close crosses with comfortable click targets. */
@@ -746,7 +746,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 .country-action-bar > div > button[aria-haspopup="menu"] svg { width: 18px; height: 18px; }
 
 /* Emphasise quick menu links without underlining them. */
-#root .menu-quick-links > :is(a,button):hover { font-weight: 700; text-decoration: none !important; }
+#root .menu-quick-links > :is(a,button):hover { color: #694b1c; text-decoration: none !important; }
 
 /* Match the approved left-aligned recording button rows. */
 [aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets { justify-content: flex-start !important; }
