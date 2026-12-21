@@ -1,3 +1,4 @@
+import biographyCatalog from '../data/shareCatalog.json';
 import {useReadingButtonLabel} from '../utils/useReadingButtonLabel';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {useRecordingControlsAlignment} from '../utils/useRecordingControlsAlignment';
@@ -111,6 +112,7 @@ export function ReadingButton({label,children,movements,contextTitle,contextIntr
  const showOverview=label==='CONTEXT'&&React.Children.toArray(children).length>0
   && textOf(children).trim()!==noWorkNotesMessage;
  const [open,setOpen]=useState(false);
+ const [portrait,setPortrait]=useState<{image:string;name:string;side:string}|null>(null);
  const [contextWork,setContextWork]=useState('');
  const panel=useRef<HTMLDivElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
@@ -143,6 +145,15 @@ export function ReadingButton({label,children,movements,contextTitle,contextIntr
      const heading=headings.reverse().find(item=>trigger.current&&Boolean(item.compareDocumentPosition(trigger.current)&Node.DOCUMENT_POSITION_FOLLOWING));
      setContextWork(contextTitle??heading?.dataset.contextWork??heading?.textContent?.trim()??'');
     }
+    if(label==='Biography'){
+     const normal=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
+     const article=trigger.current?.closest('article');
+     const name=(article?.querySelector('.player-composer-name')?.textContent??'').replace(/\([^()]*\)/g,'').trim();
+     let selectedId='';try{selectedId=sessionStorage.getItem('fc-current-composer:'+import.meta.env.BASE_URL)??'';}catch{}
+     const item=biographyCatalog.find(entry=>normal(entry.name)===normal(name))??biographyCatalog.find(entry=>entry.id===selectedId);
+     const hash=item?.id.split('').reduce((value,char)=>((value*31)+char.charCodeAt(0))>>>0,0)??0;
+     setPortrait(item?.image?{image:item.image,name:item.name,side:hash%2?'left':'right'}:null);
+    }
     setOpen(true);
    }} className="recording-reading-button">{automaticLabel||(label==='CONTEXT'?'Context':label)}</button>
   {open&&createPortal(
@@ -164,7 +175,7 @@ export function ReadingButton({label,children,movements,contextTitle,contextIntr
        ))}
       </ul>}
       {showOverview&&<h3 className="recording-context-notes-title">Work notes</h3>}
-      {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{contextNotes(children,contextWork)}</div></InAboutPopup.Provider>:withoutSymphonyKeysInText(children)}
+      {label==='CONTEXT'?<InAboutPopup.Provider value><div className="recording-context-notes">{contextNotes(children,contextWork)}</div></InAboutPopup.Provider>:<div className="biography-with-portrait">{portrait&&<img src={portrait.image} alt={portrait.name} className={'biography-side-portrait biography-portrait-'+portrait.side}/>} {withoutSymphonyKeysInText(children)}</div>}
      </div>
     </div>
    </div>,document.body)}

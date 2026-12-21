@@ -928,3 +928,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 
 /* Biography links share the same bold emphasis across country sites. */
 .recording-biography-content a { font-weight: 700 !important; }
+
+/* Composer portraits beside biography text, with a stable varied side. */
+.biography-with-portrait { display: flow-root; }
+.biography-side-portrait { width: 38%; max-width: 180px; height: auto; border-radius: 6px; }
+.biography-portrait-right { float: right; margin: 0 0 1rem 1.25rem; }
+.biography-portrait-left { float: left; margin: 0 1.25rem 1rem 0; }
