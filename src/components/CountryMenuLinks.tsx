@@ -54,7 +54,7 @@ const countries=[
     "repository": "russian-orchestral-music-1850-1950",
     "flag": "ru",
     "complete": 1,
-    "sample": 1
+    "sample": 2
   }
 ,{name:'Hungary',repository:'hungarian-orchestral-music-1850-1950',flag:'hu',complete:0,sample:1}
 ].sort((a,b)=>(b.complete+b.sample)-(a.complete+a.sample)||a.name.localeCompare(b.name));
